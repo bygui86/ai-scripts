@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-a
+spec:
+  selector:
+    matchLabels: {app: a}
+  template:
+    metadata:
+      labels: {app: a}
+    spec:
+      containers:
+      - name: app
+        image: nginx
+        envFrom:
+        - secretRef:
+            name: app-a-gen
+        - secretRef:
+            name: app-a-db
