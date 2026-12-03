@@ -1,0 +1,12 @@
+resources:
+  - deploy.yaml
+secretGenerator:
+  - name: app
+    literals:
+      - USER=xxx
+      - PASS=xxx
+    files:
+      - cert.pem
+  - name: fileonly
+    files:
+      - key.pem

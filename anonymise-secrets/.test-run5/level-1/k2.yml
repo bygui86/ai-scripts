@@ -1,0 +1,3 @@
+secretGenerator:
+  - name: e
+    envs: [x.env]

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tls-cert
+type: kubernetes.io/tls
+data:
+  expiringDate: xxx
+  tls.crt: xxx
+  tls.key: xxx
+stringData: null
+secretGenerator: []

@@ -1,0 +1,58 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: monitoring
+
+resources:
+  - ../../base/
+  - configmap.yaml
+  - env-vars.yaml
+  - rbac.yaml
+  - secret.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+  - name: grafana-alerting-alert-rules
+    files:
+      - alert-rules.yaml
+  - name: grafana-alerting-contact-points
+    files:
+      - contact-points.yaml
+  - name: grafana-alerting-policies
+    files:
+      - policies.yaml
+  - name: grafana-alerting-templates
+    files:
+      - templates.yaml
+  - name: grafana-dashboards
+    files:
+      - dashboards.yaml
+  - name: grafana-datasources
+    files:
+      - datasources.yaml
+
+secretGenerator:
+  - name: grafana-ini
+    files:
+      - grafana.ini
+
+patches:
+  - path: patch-deployment.yaml
+
+labels:
+  - includeSelectors: true
+    pairs:
+      app: grafana
+      domain: monitoring
+
+commonAnnotations:
+  version: 13.1.1
+  cloud-sql-proxy-version: 2.21.1
+
+images:
+  - name: europe-docker.pkg.dev/ceiba-platform-cicd/sbt-cache/grafana/grafana
+    newTag: 13.1.1
+  - name: europe-docker.pkg.dev/ceiba-platform-cicd/sbt-cache/cloud-sql-connectors/cloud-sql-proxy
+    newTag: 2.21.1@sha256:f6abce8d90076c0857f23fb2cffb744024f380eca25334e9f2b52d2d74dc9967

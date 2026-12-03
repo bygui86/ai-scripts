@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: single-file
+type: Opaque
+stringData:
+  config.toml: |-
+    xxx
+data: null
+secretGenerator: []

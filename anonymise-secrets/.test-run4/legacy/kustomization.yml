@@ -1,0 +1,3 @@
+secretGenerator:
+  - name: legacy
+    env: old.env

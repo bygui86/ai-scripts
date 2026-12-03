@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: creds
+type: Opaque
+stringData:
+  USERNAME: xxx
+  PASSWORD: xxx
+data: null
+secretGenerator: []
