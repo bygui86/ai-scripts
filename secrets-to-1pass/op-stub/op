@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Fake op for local testing. Never talks to 1Password.
+#
+# Usage, from secrets-to-1pass/:
+#   OP_ACCOUNT=x OP_VAULT_TEST=vt OP_VAULT_PROD=vp \
+#     bash -c 'op() { bash op-stub/op "$@"; }; export -f op; bash secrets-to-1pass.sh --dry-run .'
+#
+# Env:
+#   STUB_LOG   file that receives every call's argv and stdin (default: /dev/null)
+#   STUB_LIST  JSON returned by "op item list" (default: []), e.g. '[{"title":"creds"}]'
+#   STUB_FAIL_ON  fail any call whose argv contains this text, e.g. '[file]='
+#   STUB_DROP_NOID=1  "item edit" from JSON silently drops fields without an id
+#   STUB_DROP_LABEL   "item edit" from JSON silently drops the field with this label
+LOG="${STUB_LOG:-/dev/null}"
+echo "ARGS: $*" >>"$LOG"
+
+# Item as stored right after "document create".
+DOC_ITEM='{"id":"doc123","title":"tls-cert","category":"DOCUMENT",
+  "fields":[{"id":"notesPlain","type":"STRING","label":"notesPlain"}],
+  "files":[{"id":"f1","name":"tls.crt"}]}'
+
+# Apply "label[type]=value" assignments to DOC_ITEM, like real op.
+# Files are named after the label; field values are not echoed back.
+apply_assignments() {
+  local a head label type item="$DOC_ITEM"
+  for a in "$@"; do
+    [[ "$a" == *"]="* ]] || continue
+    head="${a%%]=*}"
+    type="${head##*[}"
+    label="${head%[*}"
+    label="${label//\\./.}"
+    label="${label//\\=/=}"
+    [ "$label" = "${STUB_DROP_LABEL:-}" ] && continue
+    case "$type" in
+      file) item=$(printf '%s' "$item" | jq -c --arg n "$label" '.files += [{name: $n}]') ;;
+      password) item=$(printf '%s' "$item" | jq -c --arg l "$label" '.fields += [{label: $l, type: "CONCEALED"}]') ;;
+      *) item=$(printf '%s' "$item" | jq -c --arg l "$label" '.fields += [{label: $l, type: "STRING"}]') ;;
+    esac
+  done
+  echo "$item"
+}
+
+# Like real op: piped or redirected file stdin must be valid JSON.
+# Sets IN to the input; empty when stdin is not piped.
+IN=""
+piped_json() {
+  if [ -p /dev/stdin ] || [ -f /dev/stdin ]; then
+    IN=$(cat)
+    echo "STDIN: $IN" >>"$LOG"
+    if ! printf '%s' "$IN" | jq -e . >/dev/null 2>&1; then
+      echo "[ERROR] $(date '+%Y/%m/%d %H:%M:%S') invalid JSON provided" >&2
+      exit 1
+    fi
+  fi
+}
+
+# "item edit" output with --format json: the saved item.
+edit_output() {
+  [[ " $* " == *" --format json "* ]] || return 0
+  if [ -z "$IN" ]; then
+    apply_assignments "$@"
+  elif [ "$(printf '%s' "$IN" | jq -r '.category')" = DOCUMENT ]; then
+    # Real op: a JSON edit of a Document keeps no new fields or files.
+    echo "$DOC_ITEM"
+  else
+    printf '%s' "$IN" | jq -c --arg noid "${STUB_DROP_NOID:-}" --arg drop "${STUB_DROP_LABEL:-}" '
+      .fields |= map(select(($noid != "1" or .id != null) and .label != $drop))'
+  fi
+}
+
+if [ -n "${STUB_FAIL_ON:-}" ] && [[ "$*" == *"$STUB_FAIL_ON"* ]]; then
+  echo "[ERROR] $(date '+%Y/%m/%d %H:%M:%S') stub forced failure" >&2
+  exit 1
+fi
+
+case "$1 $2" in
+  "vault get") exit 0 ;;
+  "item list") echo "${STUB_LIST:-[]}" ;;
+  "document create") echo "STDIN(doc): $(head -1)" >>"$LOG"; cat >/dev/null; echo '{"uuid":"doc123"}' ;;
+  "item get") echo "$DOC_ITEM" ;;
+  "item create") piped_json ;;
+  "item edit") piped_json; edit_output "$@" ;;
+esac
