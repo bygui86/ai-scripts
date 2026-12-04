@@ -179,16 +179,20 @@ SECRET_TO_RECORD='
 JQ_DEFS='
   def multiline: rtrimstr("\n") | contains("\n");
   def is_cert: contains("-----BEGIN CERTIFICATE");
-  def is_privkey: test("-----BEGIN [A-Z ]*PRIVATE KEY");
-  def filelike: .file or (.value | multiline);
+  def is_pgp: test("-----BEGIN PGP (PRIVATE|PUBLIC) KEY BLOCK");
+  # SSH-importable private keys only: the PEM block must start the value.
+  # PGP blocks and JSON documents holding a "private_key" do not match.
+  def is_privkey: test("^\\s*-----BEGIN ((OPENSSH|RSA|EC|DSA|ENCRYPTED) )?PRIVATE KEY-----");
+  def is_json: try (fromjson | type == "object") catch false;
+  def filelike: .file or (.value | multiline) or (.value | is_json);
   def pick(re): [.fields[] | select(.key | ascii_downcase | test(re))][0];
 
   def category:
     [.fields[].value] as $vals
     | [.fields[].key | ascii_downcase] as $keys
-    | if .type == "kubernetes.io/tls" or any($vals[]; is_cert) then "DOCUMENT"
+    | if .type == "kubernetes.io/tls" or any($vals[]; is_cert) or any($vals[]; is_pgp) then "DOCUMENT"
       elif .type == "kubernetes.io/ssh-auth" or any($vals[]; is_privkey) then "SSH_KEY"
-      elif any(.fields[]; .file) or any($vals[]; multiline)
+      elif any(.fields[]; .file) or any($vals[]; multiline) or any($vals[]; is_json)
            or (.type | test("dockerconfigjson|dockercfg")) then "SECURE_NOTE"
       elif .type == "kubernetes.io/basic-auth"
            or (any($keys[]; test("^(user|username|login)$"))
@@ -250,9 +254,10 @@ BUILD="$JQ_DEFS"'
 
   category as $cat
   | if $cat == "DOCUMENT" then
-      (pick("\\.crt$") // [.fields[] | select(.value | is_cert)][0]) as $main
+      (pick("\\.crt$") // [.fields[] | select(.value | is_cert)][0]
+        // [.fields[] | select(.value | is_pgp)][0]) as $main
       | [.fields[] | select(.key != $main.key)
-          | select(.file or (.value | multiline) or (.value | is_privkey))] as $att
+          | select(.file or (.value | multiline) or (.value | is_privkey) or (.value | is_pgp))] as $att
       | [$att[].key] as $attk
       | {
           category: $cat,
@@ -408,7 +413,7 @@ create_document() {
 ssh_info() {
   local rec="$1" key="$TMP/sshkey" pub line bits fp type ktype rc=0
   (umask 077 && printf '%s' "$rec" |
-    jq -j '[.fields[] | select(.value | test("-----BEGIN [A-Z ]*PRIVATE KEY"))][0].value // ""' >"$key")
+    jq -j '[.fields[] | select(.value | test("^\\s*-----BEGIN ((OPENSSH|RSA|EC|DSA|ENCRYPTED) )?PRIVATE KEY-----"))][0].value // ""' >"$key")
   # ssh-keygen wants a trailing newline after the PEM block.
   [[ -s "$key" ]] && printf '\n' >>"$key"
   pub=$(ssh-keygen -y -P '' -f "$key" </dev/null 2>/dev/null) || rc=1
@@ -444,13 +449,16 @@ process_one() {
   local rec="$1" source="$2"
   local name nfields binary vault="$VAULT" plan cat map ssh rc
 
+  # Source files holding data, for the reconciliation line.
+  nfields=$(printf '%s' "$rec" | jq '.fields | length')
+  if [[ "$nfields" -gt 0 ]]; then printf '%s\n' "$CUR_FILES" >>"$TMP/srcfiles"; fi
+
   name=$(printf '%s' "$rec" | jq -r '.name')
   if [[ -z "$name" ]]; then
     report NO_NAME - - "$source" "missing metadata.name"
     return
   fi
   name=$(item_title "$source" "$name")
-  nfields=$(printf '%s' "$rec" | jq '.fields | length')
   if [[ "$nfields" -eq 0 ]]; then
     report EMPTY "$name" - "$source" "no data"
     return
@@ -526,6 +534,7 @@ scan_secrets() {
     report PARSE_ERROR - - "$source" "yq could not parse"
     return
   fi
+  CUR_FILES="$source"
   while IFS= read -r doc; do
     [[ -n "$doc" && "$doc" != "null" ]] || continue
     rec=$(printf '%s' "$doc" | jq -c "$SECRET_TO_RECORD")
@@ -544,10 +553,16 @@ scan_generators() {
     name=$(printf '%s' "$entry" | jq -r '.name // ""')
 
     # Referenced files: "F\t<key=path|path>" or "E\t<path>".
+    # CUR_FILES: the files masked by anonymise-secrets for this entry.
     missing=""
+    CUR_FILES=""
+    if printf '%s' "$entry" | jq -e '(.literals // []) | length > 0' >/dev/null; then
+      CUR_FILES="$source"$'\n'
+    fi
     while IFS=$'\t' read -r kind ref; do
       [[ -n "$kind" ]] || continue
       [[ -f "$dir/${ref#*=}" ]] || missing+="${ref#*=} "
+      CUR_FILES+="$(rel "$dir/${ref#*=}")"$'\n'
     done < <(printf '%s' "$entry" | jq -r '
       (.files[]? | "F\t" + .), (.envs[]? | "E\t" + .), (select(.env) | "E\t" + .env)')
     if [[ -n "$missing" ]]; then
@@ -582,8 +597,14 @@ scan_generators() {
 # ---------------------------------------------------------------- main
 
 log "Scanning $ROOT$( ((DRY_RUN)) && echo ' (dry-run, nothing is written)')"
+: >"$TMP/srcfiles"
+CUR_FILES=""
+# Files with neither a Secret nor a secretGenerator are skipped before yq,
+# so they never show up as PARSE_ERROR (e.g. JSON patches).
+SECRET_HINT='kind.{0,3}:[[:space:]]*.?Secret([^A-Za-z0-9]|$)|secretGenerator'
 while IFS= read -r f; do
   debug "file $(rel "$f")"
+  grep -Eq "$SECRET_HINT" "$f" || continue
   scan_secrets "$f"
   case "$(basename "$f")" in
     kustomization.yaml | kustomization.yml | Kustomization) scan_generators "$f" ;;
@@ -595,6 +616,11 @@ echo
 if ((${#REPORT[@]})); then
   echo "Totals: $(printf '%s\n' "${REPORT[@]}" | cut -d'|' -f1 | sort | uniq -c |
     awk '{printf "%s%s=%s", (NR > 1 ? ", " : ""), $2, $1}')"
+  # Same unit as "files=" of anonymise-secrets.sh: files holding secret data.
+  echo "Reconciliation: source files=$(sort -u "$TMP/srcfiles" | awk 'NF{n++} END{print n+0}')," \
+    "items=$(printf '%s\n' "${REPORT[@]}" |
+      awk -F'|' '$1 != "EMPTY" && $1 != "PARSE_ERROR"{n++} END{print n+0}')" \
+    "(EMPTY and PARSE_ERROR rows not counted)"
   echo
 fi
 {
