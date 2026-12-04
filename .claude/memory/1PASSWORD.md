@@ -16,3 +16,6 @@
 - Templates: `op item template get "<Category>"` needs no vault; field ids:
   LOGIN username/password, API_CREDENTIAL credential, PASSWORD password,
   SECURE_NOTE notesPlain, SSH_KEY private_key (SSHKEY).
+- 2026-12-03: secrets-to-1pass is_privkey regex `-----BEGIN [A-Z ]*PRIVATE KEY` also matches PGP blocks and JSON service-account keys. Suspected cause of GPG, rclone-gdrive and op-scim items landing in IMPORT_MANUALLY (SSH_KEY). Fixed 2026-12-04: anchored regex, PGP -> DOCUMENT, JSON -> SECURE_NOTE. Not yet verified on the real repos.
+- 2026-12-04: anonymise-secrets MATCH compared literals to the string "*=xxx", so literal generators were rewritten on every run. Now tests the "=xxx" suffix. Output has `file <- secret:/generator:` provenance and a `reconcile:` line.
+- 2026-12-03: anonymise-secrets counts files, secrets-to-1pass counts items (1 file -> N secrets; kustomization -> referenced files). Totals never match by design. Reconcile via source files: plt-gitops 89 vs 85 (+4 extra referenced files), cicd 14 vs 14.
