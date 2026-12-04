@@ -1,0 +1,170 @@
+
+== Secrets found
+SECRET                                SOURCE    PATH
+argocd-commit-server-gpg-signing-key  manifest  cd/argocd/commit-server/gpg-signing-key.yaml
+argo-workflows-sso                    manifest  cd/argocd/config/additional/argo-workflows-sso.yaml
+argocd-secret                         manifest  cd/argocd/config/argocd-secret.yaml
+ceiba-prod                            manifest  cd/argocd/config/clusters/ceiba-prod.yaml
+ceiba-test                            manifest  cd/argocd/config/clusters/ceiba-test.yaml
+in-cluster                            manifest  cd/argocd/config/clusters/in-cluster.yaml
+argocd-github-creds                   manifest  cd/argocd/config/repo/creds.yaml
+argocd-github-write-creds             manifest  cd/argocd/config/repo/creds.yaml
+argocd-github-repo-cc-ast-gitops      manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-die-gitops      manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-die-hdp-gitops  manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-die-mst-gitops  manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-exx-gitops      manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-ip-gitops       manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-sp-gitops       manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-sp-pnl-gitops   manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-tc-gitops       manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-tee-gitops      manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-cc-ts-gitops       manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-plt-gitops         manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-plt-gitops-base    manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-plt-gitops-cicd    manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-plt-gitops-test    manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-plt-iac-cc         manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-tf-ast-gitops      manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-tf-exx-gitops      manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-tf-md-gitops       manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-tf-sp-gitops       manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-ui-dash-gitops     manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-github-repo-ui-gitops          manifest  cd/argocd/config/repo/official-repos.yaml
+argocd-notifications-secret           manifest  cd/argocd/notif-ctrl/secret.yaml
+github-ci-webhook-token               manifest  ci/argo-events/eventsources/secret.yaml
+http-webhook-token                    manifest  ci/argo-events/eventsources/secret.yaml
+slack-bot                             manifest  ci/argo-events/eventsources/secret.yaml
+argo-workflows-cloudsql-creds         manifest  ci/argo-workflows/system/secrets/argo-workflows-cloudsql-creds.yaml
+argo-workflows-sso                    manifest  ci/argo-workflows/system/secrets/argo-workflows-sso.yaml
+docker-vm-certs                       manifest  ci/cicd-pipelines/namespaced/base/secret.yaml
+github-ci-creds                       manifest  ci/cicd-pipelines/namespaced/base/secret.yaml
+netrc                                 manifest  ci/cicd-pipelines/namespaced/base/secret.yaml
+slack-bot                             manifest  ci/cicd-pipelines/namespaced/base/secret.yaml
+chromatic                             manifest  ci/cicd-pipelines/namespaced/overlays/ui/secret.yaml
+
+== Skipped: kubernetes.io/service-account-token (Kubernetes fills the token)
+Not converted. Their files and kustomization entries are left alone.
+SECRET                                    PATH
+argo-server-admin.service-account-token   ci/argo-workflows/service-accounts/argo/admin.yaml
+argo-server-editor.service-account-token  ci/argo-workflows/service-accounts/argo/editor.yaml
+argo-server-guest.service-account-token   ci/argo-workflows/service-accounts/argo/guest.yaml
+argo-server-viewer.service-account-token  ci/argo-workflows/service-accounts/argo/viewer.yaml
+argo-server-user.service-account-token    ci/argo-workflows/service-accounts/cicd-pipelines/base/rbac.yaml
+
+== Planned changes (dry run, nothing written)
+- cd/argocd/commit-server/gpg-signing-key.yaml -> cd/argocd/commit-server/gpg-signing-key-externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- cd/argocd/config/additional/argo-workflows-sso.yaml -> cd/argocd/config/additional/argo-workflows-sso-externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- cd/argocd/config/argocd-secret.yaml -> cd/argocd/config/argocd-secret-externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- cd/argocd/config/clusters/ceiba-prod.yaml -> cd/argocd/config/clusters/ceiba-prod-externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- cd/argocd/config/clusters/ceiba-test.yaml -> cd/argocd/config/clusters/ceiba-test-externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- cd/argocd/config/clusters/in-cluster.yaml -> cd/argocd/config/clusters/in-cluster-externalsecret.yaml; kustomization: Secret entry was commented out, added ExternalSecret commented out
+- cd/argocd/config/repo/creds.yaml -> cd/argocd/config/repo/creds-externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- cd/argocd/config/repo/official-repos.yaml -> cd/argocd/config/repo/official-repos-externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- cd/argocd/notif-ctrl/secret.yaml -> cd/argocd/notif-ctrl/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- ci/argo-events/eventsources/secret.yaml -> ci/argo-events/eventsources/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- ci/argo-workflows/system/secrets/argo-workflows-cloudsql-creds.yaml -> ci/argo-workflows/system/secrets/argo-workflows-cloudsql-creds-externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- ci/argo-workflows/system/secrets/argo-workflows-sso.yaml -> ci/argo-workflows/system/secrets/argo-workflows-sso-externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- ci/cicd-pipelines/namespaced/base/secret.yaml -> ci/cicd-pipelines/namespaced/base/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- ci/cicd-pipelines/namespaced/overlays/ui/secret.yaml -> ci/cicd-pipelines/namespaced/overlays/ui/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+- cd/argocd/commit-server/kustomization.yaml updated
+- cd/argocd/config/additional/kustomization.yaml updated
+- cd/argocd/config/clusters/kustomization.yaml updated
+- cd/argocd/config/kustomization.yaml updated
+- cd/argocd/config/repo/kustomization.yaml updated
+- cd/argocd/notif-ctrl/kustomization.yaml updated
+- ci/argo-events/eventsources/kustomization.yaml updated
+- ci/argo-workflows/system/secrets/kustomization.yaml updated
+- ci/cicd-pipelines/namespaced/base/kustomization.yaml updated
+- ci/cicd-pipelines/namespaced/overlays/ui/kustomization.yaml updated
+
+== Kustomize labels/annotations landing on the ExternalSecret, not the Secret
+Not fixed. FUNCTIONAL ones need template.metadata entries.
+- cd/argocd/config/clusters/kustomization.yaml (affects ceiba-prod, ceiba-test, in-cluster):
+    labels config-type: clusters
+    labels argocd.argoproj.io/secret-type: cluster  <-- FUNCTIONAL
+- cd/argocd/config/kustomization.yaml (affects argocd-secret, ceiba-prod, ceiba-test, in-cluster, argocd-github-creds, argocd-github-write-creds, argocd-github-repo-plt-gitops, argocd-github-repo-plt-gitops-test, argocd-github-repo-plt-gitops-base, argocd-github-repo-plt-gitops-cicd, argocd-github-repo-plt-iac-cc, argocd-github-repo-cc-ast-gitops, argocd-github-repo-cc-die-gitops, argocd-github-repo-cc-die-hdp-gitops, argocd-github-repo-cc-die-mst-gitops, argocd-github-repo-cc-exx-gitops, argocd-github-repo-cc-ip-gitops, argocd-github-repo-cc-sp-gitops, argocd-github-repo-cc-sp-pnl-gitops, argocd-github-repo-cc-tc-gitops, argocd-github-repo-cc-tee-gitops, argocd-github-repo-cc-ts-gitops, argocd-github-repo-tf-ast-gitops, argocd-github-repo-tf-exx-gitops, argocd-github-repo-tf-md-gitops, argocd-github-repo-tf-sp-gitops, argocd-github-repo-ui-gitops, argocd-github-repo-ui-dash-gitops):
+    labels group: configs
+- cd/argocd/config/repo/kustomization.yaml (affects argocd-github-creds, argocd-github-write-creds, argocd-github-repo-plt-gitops, argocd-github-repo-plt-gitops-test, argocd-github-repo-plt-gitops-base, argocd-github-repo-plt-gitops-cicd, argocd-github-repo-plt-iac-cc, argocd-github-repo-cc-ast-gitops, argocd-github-repo-cc-die-gitops, argocd-github-repo-cc-die-hdp-gitops, argocd-github-repo-cc-die-mst-gitops, argocd-github-repo-cc-exx-gitops, argocd-github-repo-cc-ip-gitops, argocd-github-repo-cc-sp-gitops, argocd-github-repo-cc-sp-pnl-gitops, argocd-github-repo-cc-tc-gitops, argocd-github-repo-cc-tee-gitops, argocd-github-repo-cc-ts-gitops, argocd-github-repo-tf-ast-gitops, argocd-github-repo-tf-exx-gitops, argocd-github-repo-tf-md-gitops, argocd-github-repo-tf-sp-gitops, argocd-github-repo-ui-gitops, argocd-github-repo-ui-dash-gitops):
+    labels config-type: repository
+    labels repo-provider: github
+- cd/argocd/kustomization.yaml (affects argocd-secret, ceiba-prod, ceiba-test, in-cluster, argocd-github-creds, argocd-github-write-creds, argocd-github-repo-plt-gitops, argocd-github-repo-plt-gitops-test, argocd-github-repo-plt-gitops-base, argocd-github-repo-plt-gitops-cicd, argocd-github-repo-plt-iac-cc, argocd-github-repo-cc-ast-gitops, argocd-github-repo-cc-die-gitops, argocd-github-repo-cc-die-hdp-gitops, argocd-github-repo-cc-die-mst-gitops, argocd-github-repo-cc-exx-gitops, argocd-github-repo-cc-ip-gitops, argocd-github-repo-cc-sp-gitops, argocd-github-repo-cc-sp-pnl-gitops, argocd-github-repo-cc-tc-gitops, argocd-github-repo-cc-tee-gitops, argocd-github-repo-cc-ts-gitops, argocd-github-repo-tf-ast-gitops, argocd-github-repo-tf-exx-gitops, argocd-github-repo-tf-md-gitops, argocd-github-repo-tf-sp-gitops, argocd-github-repo-ui-gitops, argocd-github-repo-ui-dash-gitops, argocd-notifications-secret):
+    commonAnnotations managed-by: argocd.argoproj.io
+    commonAnnotations argo-cd-version: v3.6.2
+    commonAnnotations dex-version: v2.46.0
+    commonAnnotations redis-version: 8.10.1-alpine
+    commonAnnotations redis-haproxy-version: 3.0.8-alpine
+    commonAnnotations redis-exporter-version: v1.83.0-alpine
+    labels app: argocd
+    labels domain: cd
+    labels app.kubernetes.io/part-of: argocd
+- cd/argocd/notif-ctrl/kustomization.yaml (affects argocd-notifications-secret):
+    labels component: notifications-controller
+    labels app.kubernetes.io/name: argocd-notifications-controller
+    labels app.kubernetes.io/component: notifications-controller
+- ci/argo-events/eventsources/kustomization.yaml (affects github-ci-webhook-token, http-webhook-token, slack-bot):
+    commonAnnotations stack: golang, python, node, tool, gitops, iac
+    labels component: eventsource
+- ci/argo-events/kustomization.yaml (affects github-ci-webhook-token, http-webhook-token, slack-bot):
+    commonAnnotations version: v1.9.10
+    commonAnnotations nats-version: 2.10.29
+    commonAnnotations nats-server-config-reloader-image: natsio/nats-server-config-reloader
+    commonAnnotations nats-server-config-reloader-version: 0.14.0
+    commonAnnotations nats-prometheus-exporter-image: natsio/prometheus-nats-exporter:0.14.0
+    commonAnnotations nats-prometheus-exporter-version: 0.14.0
+- ci/cicd-pipelines/namespaced/base/kustomization.yaml (affects github-ci-creds, netrc, docker-vm-certs, slack-bot):
+    labels component: cicd-pipelines
+- ci/cicd-pipelines/namespaced/overlays/ui/kustomization.yaml (affects chromatic):
+    labels component: cicd-pipelines
+
+== Secrets using base64 data
+1Password must hold the raw, decoded values:
+- docker-vm-certs (ci/cicd-pipelines/namespaced/base/secret.yaml)
+
+== Same Secret name in multiple places (shared 1Password item)
+- argo-workflows-sso: cd/argocd/config/additional/argo-workflows-sso.yaml, ci/argo-workflows/system/secrets/argo-workflows-sso.yaml
+- slack-bot: ci/argo-events/eventsources/secret.yaml, ci/cicd-pipelines/namespaced/base/secret.yaml
+
+== ExternalSecrets (planned)
+NAME                                  PATH
+argocd-commit-server-gpg-signing-key  cd/argocd/commit-server/gpg-signing-key-externalsecret.yaml
+argo-workflows-sso                    cd/argocd/config/additional/argo-workflows-sso-externalsecret.yaml
+argocd-secret                         cd/argocd/config/argocd-secret-externalsecret.yaml
+ceiba-prod                            cd/argocd/config/clusters/ceiba-prod-externalsecret.yaml
+ceiba-test                            cd/argocd/config/clusters/ceiba-test-externalsecret.yaml
+in-cluster                            cd/argocd/config/clusters/in-cluster-externalsecret.yaml
+argocd-github-creds                   cd/argocd/config/repo/creds-externalsecret.yaml
+argocd-github-write-creds             cd/argocd/config/repo/creds-externalsecret.yaml
+argocd-github-repo-cc-ast-gitops      cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-die-gitops      cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-die-hdp-gitops  cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-die-mst-gitops  cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-exx-gitops      cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-ip-gitops       cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-sp-gitops       cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-sp-pnl-gitops   cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-tc-gitops       cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-tee-gitops      cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-cc-ts-gitops       cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-plt-gitops         cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-plt-gitops-base    cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-plt-gitops-cicd    cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-plt-gitops-test    cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-plt-iac-cc         cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-tf-ast-gitops      cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-tf-exx-gitops      cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-tf-md-gitops       cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-tf-sp-gitops       cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-ui-dash-gitops     cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-github-repo-ui-gitops          cd/argocd/config/repo/official-repos-externalsecret.yaml
+argocd-notifications-secret           cd/argocd/notif-ctrl/externalsecret.yaml
+github-ci-webhook-token               ci/argo-events/eventsources/externalsecret.yaml
+http-webhook-token                    ci/argo-events/eventsources/externalsecret.yaml
+slack-bot                             ci/argo-events/eventsources/externalsecret.yaml
+argo-workflows-cloudsql-creds         ci/argo-workflows/system/secrets/argo-workflows-cloudsql-creds-externalsecret.yaml
+argo-workflows-sso                    ci/argo-workflows/system/secrets/argo-workflows-sso-externalsecret.yaml
+docker-vm-certs                       ci/cicd-pipelines/namespaced/base/externalsecret.yaml
+github-ci-creds                       ci/cicd-pipelines/namespaced/base/externalsecret.yaml
+netrc                                 ci/cicd-pipelines/namespaced/base/externalsecret.yaml
+slack-bot                             ci/cicd-pipelines/namespaced/base/externalsecret.yaml
+chromatic                             ci/cicd-pipelines/namespaced/overlays/ui/externalsecret.yaml
