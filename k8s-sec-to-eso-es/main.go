@@ -14,13 +14,20 @@
 //   - files mixing Secrets with other kinds are converted, but their
 //     kustomization.yaml is left alone and they are reported
 //   - an existing ExternalSecret output file is never overwritten
+//   - kubernetes.io/service-account-token Secrets are skipped and reported
 //
 // Any unreadable or unwritable file stops the run before anything is written.
 // Progress goes to stderr, the report to stdout.
 //
-// Usage: k8s-sec-to-eso-es [--dry-run] DIR
+// Usage: k8s-sec-to-eso-es [--dry-run] [--exclude PATTERN]... DIR
 //
-//	--dry-run  print the Secrets found and the plan, write nothing
+//	--dry-run          print the Secrets found and the plan, write nothing
+//	--exclude PATTERN  ignore files and directories matching PATTERN, a glob
+//	                   on the path relative to DIR (*, ?, ** for any depth).
+//	                   A pattern without "/" also matches the base name.
+//	                   Repeatable. Excluded Secret files are not converted.
+//	                   An excluded kustomization.yaml is never edited and its
+//	                   secretGenerators are not converted.
 //
 // Env:      ESO_CLUSTER_SECRET_STORE_NAME (required unless --dry-run)
 // Requires: kustomize in PATH for the final build check (optional)
@@ -74,6 +81,10 @@ type app struct {
 	gens      []*generator
 	notes     []string
 
+	skipped  []esRow // service-account-token Secrets
+	excludes []*exclude
+	excluded []string // relative paths, report lines
+
 	files   map[string][]byte // planned writes
 	esRows  []esRow
 	changed map[string]bool // dirs with written files
@@ -82,10 +93,28 @@ type app struct {
 func main() {
 	dryRun := false
 	root := ""
-	for _, arg := range os.Args[1:] {
+	var excludes []*exclude
+	args := os.Args[1:]
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
 		switch {
 		case arg == "--dry-run":
 			dryRun = true
+		case arg == "--exclude" || strings.HasPrefix(arg, "--exclude="):
+			pat, ok := strings.CutPrefix(arg, "--exclude=")
+			if !ok {
+				if i+1 >= len(args) {
+					fmt.Fprintln(os.Stderr, "error: --exclude needs a pattern")
+					usage(2)
+				}
+				i++
+				pat = args[i]
+			}
+			if pat == "" {
+				fmt.Fprintln(os.Stderr, "error: empty --exclude pattern")
+				usage(2)
+			}
+			excludes = append(excludes, newExclude(pat))
 		case arg == "-h" || arg == "--help":
 			usage(0)
 		case strings.HasPrefix(arg, "-"):
@@ -114,14 +143,14 @@ func main() {
 		}
 		store = "<" + storeEnv + ">"
 	}
-	a := &app{root: abs, dryRun: dryRun, store: store, out: os.Stdout, log: os.Stderr}
+	a := &app{root: abs, dryRun: dryRun, store: store, excludes: excludes, out: os.Stdout, log: os.Stderr}
 	if err := a.run(); err != nil {
 		die(err)
 	}
 }
 
 func usage(code int) {
-	fmt.Fprintf(os.Stderr, "usage: %s [--dry-run] DIR\nenv: %s\n", filepath.Base(os.Args[0]), storeEnv)
+	fmt.Fprintf(os.Stderr, "usage: %s [--dry-run] [--exclude PATTERN]... DIR\nenv: %s\n", filepath.Base(os.Args[0]), storeEnv)
 	os.Exit(code)
 }
 
@@ -183,12 +212,21 @@ func (a *app) discover() error {
 			if d.Name() == ".git" {
 				return fs.SkipDir
 			}
+			if p != a.root && a.isExcluded(p) {
+				a.excluded = append(a.excluded, a.rel(p)+"/")
+				return fs.SkipDir
+			}
 			return nil
 		}
 		name := d.Name()
 		ext := filepath.Ext(name)
 		kust := isKustomization(name)
 		if !kust && ext != ".yaml" && ext != ".yml" {
+			return nil
+		}
+		excluded := a.isExcluded(p)
+		if excluded && !kust {
+			a.excluded = append(a.excluded, a.rel(p))
 			return nil
 		}
 		data, err := os.ReadFile(p)
@@ -201,7 +239,10 @@ func (a *app) discover() error {
 		}
 		a.yamlFiles = append(a.yamlFiles, p)
 		if kust {
-			k := &kustomization{path: p, text: string(data)}
+			k := &kustomization{path: p, text: string(data), excluded: excluded}
+			if excluded {
+				a.excluded = append(a.excluded, a.rel(p)+" (not edited, secretGenerators not converted)")
+			}
 			if k.root, err = parseRoot(k.text); err != nil {
 				a.notes = append(a.notes, fmt.Sprintf("%s: cannot parse: %v", a.rel(p), err))
 			}
@@ -217,6 +258,9 @@ func (a *app) discover() error {
 			a.notes = append(a.notes, fmt.Sprintf("%s: cannot parse, skipped: %v", a.rel(p), err))
 			return nil
 		}
+		for _, name := range mf.skipped {
+			a.skipped = append(a.skipped, esRow{name, a.rel(p)})
+		}
 		if len(mf.secrets) > 0 {
 			a.manifests = append(a.manifests, mf)
 		}
@@ -226,7 +270,7 @@ func (a *app) discover() error {
 		return walkErr
 	}
 	for _, k := range a.kusts {
-		if k.root == nil {
+		if k.root == nil || k.excluded {
 			continue
 		}
 		gens, err := parseGenerators(k, &a.notes, a.rel)
@@ -264,6 +308,8 @@ func (a *app) printFound() bool {
 		}
 		return rows[i].name < rows[j].name
 	})
+	defer a.printSkipped()
+	defer a.printExcluded()
 	a.section("Secrets found")
 	if len(rows) == 0 {
 		fmt.Fprintln(a.out, "none")
@@ -277,6 +323,51 @@ func (a *app) printFound() bool {
 	}
 	tw.Flush()
 	return true
+}
+
+func (a *app) isExcluded(p string) bool {
+	rel := filepath.ToSlash(a.rel(p))
+	hit := false
+	for _, e := range a.excludes {
+		if e.match(rel) {
+			e.used = true
+			hit = true
+		}
+	}
+	return hit
+}
+
+func (a *app) printExcluded() {
+	var unused []string
+	for _, e := range a.excludes {
+		if !e.used {
+			unused = append(unused, e.pattern)
+		}
+	}
+	if len(a.excluded) == 0 && len(unused) == 0 {
+		return
+	}
+	a.section("Excluded by --exclude")
+	for _, p := range a.excluded {
+		fmt.Fprintln(a.out, "- "+p)
+	}
+	for _, p := range unused {
+		fmt.Fprintf(a.out, "- pattern %q matched nothing\n", p)
+	}
+}
+
+func (a *app) printSkipped() {
+	if len(a.skipped) == 0 {
+		return
+	}
+	a.section("Skipped: " + saTokenType + " (Kubernetes fills the token)")
+	fmt.Fprintln(a.out, "Not converted. Their files and kustomization entries are left alone.")
+	tw := tabwriter.NewWriter(a.out, 0, 0, 2, ' ', 0)
+	fmt.Fprintln(tw, "SECRET\tPATH")
+	for _, r := range a.skipped {
+		fmt.Fprintf(tw, "%s\t%s\n", r.name, r.path)
+	}
+	tw.Flush()
 }
 
 // plan renders every output file and kustomization edit in memory.
@@ -323,6 +414,14 @@ func (a *app) plan() error {
 	}
 
 	for _, k := range a.kusts {
+		if k.excluded {
+			for _, mf := range a.manifests {
+				if mf.converted && !mf.mixed && filepath.Dir(mf.path) == filepath.Dir(k.path) {
+					mf.kustStatus = "kustomization excluded, not edited"
+				}
+			}
+			continue
+		}
 		text := k.text
 		lines := splitLines(text)
 		var added []string

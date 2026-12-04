@@ -89,12 +89,15 @@ func (s *secret) externalSecret(store string) *yaml.Node {
 	)
 }
 
+const saTokenType = "kubernetes.io/service-account-token"
+
 // manifestFile is a YAML file holding at least one kind: Secret document.
 type manifestFile struct {
 	path    string // absolute
 	out     string // ExternalSecret file
 	secrets []*secret
-	mixed   bool // also holds other kinds
+	mixed   bool     // also holds other kinds or skipped Secrets
+	skipped []string // service-account-token Secrets, not converted
 
 	converted  bool
 	status     string
@@ -126,6 +129,13 @@ func parseManifest(path string, data []byte) (*manifestFile, error) {
 		s, err := secretFromManifest(m)
 		if err != nil {
 			return nil, err
+		}
+		if s.typ == saTokenType {
+			// Kubernetes fills the token. Not converted, and the file
+			// keeps a Secret, so its kustomization entry must stay.
+			mf.skipped = append(mf.skipped, s.name)
+			mf.mixed = true
+			continue
 		}
 		mf.secrets = append(mf.secrets, s)
 	}

@@ -9,6 +9,7 @@ Updates `kustomization.yaml` in the same directory, keeps the original Secret fi
 Rules: see [prompt.md](prompt.md) and the header of [main.go](main.go).
 
 Files mixing Secrets with other kinds are converted, but their `kustomization.yaml` is left alone and reported.
+`kubernetes.io/service-account-token` Secrets are skipped and reported.
 Existing ExternalSecret files are never overwritten, so reruns are safe.
 Any unreadable or unwritable file stops the run before anything is written.
 
@@ -26,14 +27,19 @@ go build -o k8s-sec-to-eso-es .
 
 export ESO_CLUSTER_SECRET_STORE_NAME=onepassword
 
-# dry run: Secrets table, planned changes, checks; writes nothing
+# dry run
 ./k8s-sec-to-eso-es --dry-run DIR
 
 # run
 ./k8s-sec-to-eso-es DIR
 
+# exclude files or directories (repeatable)
+# glob on the path relative to DIR: * and ? within one segment, ** across segments
+# a pattern without "/" also matches the base name anywhere
+./k8s-sec-to-eso-es --exclude '**/official-repos.yaml' --exclude ci/argo-workflows DIR
+
 # store output
-./k8s-sec-to-eso-es DIR > k8s-sec-to-eso-es_results.log
+./k8s-sec-to-eso-es DIR > k8s-sec-to-eso-es_results.txt
 ```
 
 ## test

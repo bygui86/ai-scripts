@@ -123,7 +123,10 @@ func TestEndToEnd(t *testing.T) {
 
 	kb := read(t, filepath.Join(root, "app-b/kustomization.yaml"))
 	mustContain(t, "app-b kustomization", kb,
-		"- argocd-secret-externalsecret.yaml\n# - argocd-secret.yaml\n", "- ./mixed.yaml\n")
+		"- argocd-secret-externalsecret.yaml\n# - argocd-secret.yaml\n", "- ./mixed.yaml\n", "- sa-token.yaml\n")
+	if _, err := os.Stat(filepath.Join(root, "app-b/sa-token-externalsecret.yaml")); err == nil {
+		t.Error("service-account-token Secret was converted")
+	}
 	if _, err := os.Stat(filepath.Join(root, "app-b/mixed-externalsecret.yaml")); err != nil {
 		t.Error("mixed file not converted")
 	}
@@ -133,6 +136,8 @@ func TestEndToEnd(t *testing.T) {
 
 	mustContain(t, "report", report,
 		"MIXED KINDS",
+		"Skipped: kubernetes.io/service-account-token",
+		"app-b-sa.service-account-token  app-b/sa-token.yaml",
 		"orphan/secret.yaml: not referenced by any kustomization.yaml",
 		"app-a/deployment.yaml:17: name: app-a-gen",
 		"argocd.argoproj.io/secret-type: repository  <-- FUNCTIONAL",
@@ -141,8 +146,8 @@ func TestEndToEnd(t *testing.T) {
 		"repo-creds    app-b/argocd-secret-externalsecret.yaml",
 	)
 	if _, err := exec.LookPath("kustomize"); err == nil {
-		// root: 4 ExternalSecrets (app-a: 3, app-b: 1; mixed.yaml is not wired in), 1 Secret (mixed.yaml)
-		mustContain(t, "report", report, "\n.      ok      4               1\n")
+		// root: 4 ExternalSecrets (app-a: 3, app-b: 1; mixed.yaml is not wired in), 2 Secrets (mixed.yaml, sa-token.yaml)
+		mustContain(t, "report", report, "\n.      ok      4               2\n")
 		mustNotContain(t, "report", report, "FAILED")
 	}
 
@@ -245,4 +250,68 @@ func TestAddResources(t *testing.T) {
 	if _, err := addResources("resources: [x.yaml]\n", []string{"a.yaml"}); err == nil {
 		t.Error("flow list: want error")
 	}
+}
+
+func TestExcludeMatch(t *testing.T) {
+	cases := []struct {
+		pat, rel string
+		want     bool
+	}{
+		{"**/official-repos.yaml", "cd/argocd/config/repo/official-repos.yaml", true},
+		{"**/official-repos.yaml", "official-repos.yaml", true},
+		{"official-repos.yaml", "cd/argocd/config/repo/official-repos.yaml", true},
+		{"official-repos.yaml", "x/my-official-repos.yaml", false},
+		{"cd/argocd/config/repo", "cd/argocd/config/repo", true},
+		{"./cd/argocd/config/repo/", "cd/argocd/config/repo", true},
+		{"cd/*/secret.yaml", "cd/argocd/secret.yaml", true},
+		{"cd/*/secret.yaml", "cd/argocd/notif-ctrl/secret.yaml", false},
+		{"cd/**/secret.yaml", "cd/argocd/notif-ctrl/secret.yaml", true},
+		{"*-creds.yaml", "ci/argo-workflows-cloudsql-creds.yaml", true},
+		{"secret.y?ml", "a/secret.yaml", true},
+		{"secret.y?ml", "a/secret.yml", false},
+	}
+	for _, c := range cases {
+		if got := newExclude(c.pat).match(c.rel); got != c.want {
+			t.Errorf("%q vs %q: got %v, want %v", c.pat, c.rel, got, c.want)
+		}
+	}
+}
+
+func TestExcludeEndToEnd(t *testing.T) {
+	root := t.TempDir()
+	copyTree(t, "testdata/repo", root)
+	kaBefore := read(t, filepath.Join(root, "app-a/kustomization.yaml"))
+	var out, log bytes.Buffer
+	a := &app{root: root, store: "onepassword", out: &out, log: &log, excludes: []*exclude{
+		newExclude("**/argocd-secret.yaml"),
+		newExclude("orphan"),
+		newExclude("app-a/kustomization.yaml"),
+		newExclude("nope/*.yaml"),
+	}}
+	if err := a.run(); err != nil {
+		t.Fatalf("run: %v\n%s", err, log.String())
+	}
+	report := out.String()
+	t.Log("\n" + report)
+
+	for _, p := range []string{"app-b/argocd-secret-externalsecret.yaml", "orphan/externalsecret.yaml", "app-a/app-a-gen-externalsecret.yaml"} {
+		if _, err := os.Stat(filepath.Join(root, p)); err == nil {
+			t.Errorf("%s written despite --exclude", p)
+		}
+	}
+	if read(t, filepath.Join(root, "app-a/kustomization.yaml")) != kaBefore {
+		t.Error("excluded app-a/kustomization.yaml was edited")
+	}
+	if _, err := os.Stat(filepath.Join(root, "app-a/externalsecret.yaml")); err != nil {
+		t.Error("app-a/secret.yaml not converted")
+	}
+	mustContain(t, "report", report,
+		"== Excluded by --exclude",
+		"- app-b/argocd-secret.yaml\n",
+		"- orphan/\n",
+		"- app-a/kustomization.yaml (not edited, secretGenerators not converted)",
+		`pattern "nope/*.yaml" matched nothing`,
+		"app-a/secret.yaml -> app-a/externalsecret.yaml; kustomization excluded, not edited",
+	)
+	mustNotContain(t, "report", report, "repo-creds", "app-a-gen ")
 }

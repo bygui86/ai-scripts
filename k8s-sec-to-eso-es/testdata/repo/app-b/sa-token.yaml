@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: app-b-sa.service-account-token
+  annotations:
+    kubernetes.io/service-account.name: app-b-sa
+type: kubernetes.io/service-account-token

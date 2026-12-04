@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
 - argocd-secret.yaml
 - ./mixed.yaml
+- sa-token.yaml
 labels:
 - pairs:
     argocd.argoproj.io/secret-type: repository

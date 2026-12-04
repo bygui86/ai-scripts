@@ -14,10 +14,11 @@ import (
 )
 
 type kustomization struct {
-	path string
-	text string
-	root *yaml.Node // top-level mapping, nil if unparsable
-	gens []*generator
+	path     string
+	text     string
+	root     *yaml.Node // top-level mapping, nil if unparsable
+	gens     []*generator
+	excluded bool // matched --exclude: never edited, generators ignored
 }
 
 func isKustomization(name string) bool {
