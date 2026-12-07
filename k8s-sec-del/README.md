@@ -14,14 +14,14 @@ Requires mikefarah `yq` v4.
 
 ```shell
 # helper
-./delete-secrets.sh -h
-./delete-secrets.sh --help
+./k8s-sec-del.sh -h
+./k8s-sec-del.sh --help
 
 # dry run
-./delete-secrets.sh --dry-run DIR
+./k8s-sec-del.sh --dry-run DIR
 
 # run
-./delete-secrets.sh DIR
+./k8s-sec-del.sh DIR
 ```
 
 ## output

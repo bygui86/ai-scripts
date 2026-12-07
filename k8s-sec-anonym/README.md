@@ -8,14 +8,14 @@ Script to search and anonymise all K8s Secrets (kind: Secret) in the given direc
 
 ```shell
 # helper
-./anonymise-secrets.sh -h
-./anonymise-secrets.sh --help
+./k8s-sec-anonym.sh -h
+./k8s-sec-anonym.sh --help
 
 # dry run
-./anonymise-secrets.sh --dry-run DIR
+./k8s-sec-anonym.sh --dry-run DIR
 
 # run
-./anonymise-secrets.sh DIR
+./k8s-sec-anonym.sh DIR
 ```
 
 ## output
