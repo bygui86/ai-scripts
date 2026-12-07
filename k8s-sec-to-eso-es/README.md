@@ -39,7 +39,10 @@ export ESO_CLUSTER_SECRET_STORE_NAME=onepassword
 ./k8s-sec-to-eso-es --exclude '**/official-repos.yaml' --exclude ci/argo-workflows DIR
 
 # store output
+## results only
 ./k8s-sec-to-eso-es DIR > k8s-sec-to-eso-es_results.txt
+## complete
+./k8s-sec-to-eso-es DIR > k8s-sec-to-eso-es_results.txt 2>&1
 ```
 
 ## test
