@@ -1,0 +1,663 @@
+scanning /Users/mbaiguini/projects/swissblock/plt/plt-gitops (dry run, nothing is written)
+skip admin.yaml: kubernetes.io/service-account-token Secret, left alone
+skip editor.yaml: kubernetes.io/service-account-token Secret, left alone
+skip guest.yaml: kubernetes.io/service-account-token Secret, left alone
+skip viewer.yaml: kubernetes.io/service-account-token Secret, left alone
+found 118 Secret(s)
+loading vault 'gke-cicd-plt'
+  0 existing items
+loading vault 'gke-noenv-plt'
+  0 existing items
+loading vault 'gke-prod-plt'
+  0 existing items
+loading vault 'gke-test-plt'
+  0 existing items
+== step 1/3: migrate Secrets to 1Password items
+-- base_external-secrets-webhook: skipped, EMPTY (no data)
+[dry-run] kubescape_cloud-secret: PASSWORD in vault 'gke-noenv-plt', fields: accessKey->password, account->concealed
+[dry-run] logging_read: SECURE_NOTE in vault 'gke-prod-plt', fields: loki.yaml->notesPlain, +file name
+[dry-run] logging_write: SECURE_NOTE in vault 'gke-prod-plt', fields: loki.yaml->notesPlain, +file name
+[dry-run] logging_read: SECURE_NOTE in vault 'gke-test-plt', fields: loki.yaml->notesPlain, +file name
+[dry-run] logging_write: SECURE_NOTE in vault 'gke-test-plt', fields: loki.yaml->notesPlain, +file name
+[dry-run] monitoring_botkube-communication: SECURE_NOTE in vault 'gke-cicd-plt', fields: comm_config.yaml->notesPlain, +file name
+[dry-run] monitoring_botkube-communication: SECURE_NOTE in vault 'gke-prod-plt', fields: comm_config.yaml->notesPlain, +file name
+[dry-run] monitoring_botkube-communication: SECURE_NOTE in vault 'gke-test-plt', fields: comm_config.yaml->notesPlain, +file name
+[dry-run] monitoring_cloudsql-exporter: SECURE_NOTE in vault 'gke-cicd-plt', fields: config.yml->notesPlain, +file name
+[dry-run] monitoring_postgresql-cloudsql-exporter: SECURE_NOTE in vault 'gke-prod-plt', fields: config.yml->notesPlain, +file name
+[dry-run] monitoring_sql-server-cloudsql-exporter: SECURE_NOTE in vault 'gke-prod-plt', fields: sql_exporter.yml->notesPlain, +file name
+[dry-run] monitoring_cloudsql-exporter: SECURE_NOTE in vault 'gke-test-plt', fields: config.yml->notesPlain, +file name
+[dry-run] monitoring_grafana-env-vars: API_CREDENTIAL in vault 'gke-cicd-plt', fields: GITHUB_ACCESS_TOKEN->credential, PROMETHEUS_URL->concealed, LOKI_URL->concealed, LOKI_MICROS_URL->concealed, ARGOCD_REDIS_PASSWORD->concealed, SLACK_TOKEN->concealed, POSTGRES_USER->concealed
+[dry-run] monitoring_grafana-ini: SECURE_NOTE in vault 'gke-cicd-plt', fields: grafana.ini->notesPlain, +file name
+[dry-run] monitoring_grafana-postgresql: PASSWORD in vault 'gke-cicd-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] monitoring_grafana-env-vars: API_CREDENTIAL in vault 'gke-prod-plt', fields: SLACK_TOKEN->credential, PROMETHEUS_URL->concealed, LOKI_URL->concealed, LOKI_MICROS_URL->concealed, AIRFLOW_DB_URL->concealed, AIRFLOW_DB_PASSWORD->concealed, POSTGRES_USER->concealed, EPOCA_MSSQL_PASSWORD->concealed
+[dry-run] monitoring_grafana-ini: SECURE_NOTE in vault 'gke-prod-plt', fields: grafana.ini->notesPlain, +file name
+[dry-run] monitoring_grafana-postgresql: PASSWORD in vault 'gke-prod-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] monitoring_grafana-env-vars: API_CREDENTIAL in vault 'gke-test-plt', fields: SLACK_TOKEN->credential, PROMETHEUS_URL->concealed, LOKI_URL->concealed, LOKI_MICROS_URL->concealed, AIRFLOW_DB_URL->concealed, AIRFLOW_DB_PASSWORD->concealed, POSTGRES_USER->concealed
+[dry-run] monitoring_grafana-ini: SECURE_NOTE in vault 'gke-test-plt', fields: grafana.ini->notesPlain, +file name
+[dry-run] monitoring_grafana-postgresql: PASSWORD in vault 'gke-test-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] monitoring_perses-metrics-usage: SECURE_NOTE in vault 'gke-cicd-plt', fields: config.yaml->notesPlain, +file name
+[dry-run] monitoring_perses-metrics-usage: SECURE_NOTE in vault 'gke-prod-plt', fields: config.yaml->notesPlain, +file name
+[dry-run] monitoring_prom-analytics-proxy: SECURE_NOTE in vault 'gke-cicd-plt', fields: config.yaml->notesPlain, +file name
+[dry-run] monitoring_prom-analytics-proxy: SECURE_NOTE in vault 'gke-prod-plt', fields: config.yaml->notesPlain, +file name
+[dry-run] broker_redpanda-console: API_CREDENTIAL in vault 'gke-noenv-plt', fields: login-github-personal-access-token->credential, enterprise-license->concealed, kafka-protobuf-git-basicauth-password->concealed, kafka-sasl-aws-msk-iam-secret-key->concealed, kafka-sasl-password->concealed, kafka-schema-registry-password->concealed, kafka-schemaregistry-tls-ca->concealed, kafka-schemaregistry-tls-cert->concealed, kafka-schemaregistry-tls-key->concealed, kafka-tls-ca->concealed, kafka-tls-cert->concealed, kafka-tls-key->concealed, login-github-oauth-client-secret->concealed, login-google-groups-service-account.json->concealed, login-google-oauth-client-secret->concealed, login-jwt-secret->concealed, login-oidc-client-secret->concealed, login-okta-client-secret->concealed, login-okta-directory-api-token->concealed, redpanda-admin-api-password->concealed, redpanda-admin-api-tls-ca->concealed, redpanda-admin-api-tls-cert->concealed, redpanda-admin-api-tls-key->concealed
+[dry-run] tf-exx_tf-exx-mongodb-admin-init-pw: PASSWORD in vault 'gke-prod-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-pfernandez-init-pw: PASSWORD in vault 'gke-prod-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-vradu-init-pw: PASSWORD in vault 'gke-prod-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-tf-exx-exec-svc-init-pw: PASSWORD in vault 'gke-prod-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-tf-exx-data-svc-read-init-pw: PASSWORD in vault 'gke-prod-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-metrics-init-pw: LOGIN in vault 'gke-prod-plt', fields: username->username, password->password
+[dry-run] qr_qr-mongodb-rbeeli-creds: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] qr_qr-mongodb-mfoehr-creds: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] qr_qr-mongodb-skorzen-creds: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] qr_qr-mongodb-dackerer-creds: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] qr_qr-mongodb-pduce-creds: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] qr_qr-mongodb-quant-research-creds: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] qr_qr-mongodb-metrics-creds: LOGIN in vault 'gke-test-plt', fields: username->username, password->password
+[dry-run] tf-exx_tf-exx-mongodb-admin-init-pw: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-pfernandez-init-pw: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-vradu-init-pw: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-jrenard-init-pw: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-tf-exx-exec-svc-init-pw: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-tf-exx-data-svc-read-init-pw: PASSWORD in vault 'gke-test-plt', fields: password->password
+[dry-run] tf-exx_tf-exx-mongodb-metrics-init-pw: LOGIN in vault 'gke-test-plt', fields: username->username, password->password
+[dry-run] ip_mongodb-metrics: PASSWORD in vault 'gke-noenv-plt', fields: MONGODB_URI->password
+[dry-run] mst_mongodb-metrics: PASSWORD in vault 'gke-noenv-plt', fields: MONGODB_URI->password
+[dry-run] sig-prod_mongodb: PASSWORD in vault 'gke-noenv-plt', fields: MONGODB_URI->password
+[dry-run] tee_mongodb: PASSWORD in vault 'gke-noenv-plt', fields: MONGODB_URI->password
+[dry-run] trade-sched_mongodb: PASSWORD in vault 'gke-noenv-plt', fields: MONGODB_URI->password
+[dry-run] ast_postgresql: PASSWORD in vault 'gke-prod-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] ast_postgresql: PASSWORD in vault 'gke-test-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] ip_ip-postgresql: PASSWORD in vault 'gke-prod-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] ip_ip-postgresql: PASSWORD in vault 'gke-test-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] base_db-migrations: SECURE_NOTE in vault 'gke-noenv-plt', fields: db_migrations.py->notesPlain, +file name
+[dry-run] ip_webserver-config: SECURE_NOTE in vault 'gke-noenv-plt', fields: webserver_config.py->notesPlain, +file name
+[dry-run] ip_config: PASSWORD in vault 'gke-prod-plt', fields: DATABASE_PASSWORD_CMD->password, TZ->concealed, CONNECTION_CHECK_MAX_COUNT->concealed, DATABASE_HOST->concealed, DATABASE_PORT->concealed, DATABASE_DB->concealed, DATABASE_PROPERTIES->concealed, DATABASE_USER_CMD->concealed, DATABASE_SQLALCHEMY_CMD->concealed, DATABASE_CELERY_CMD->concealed, AIRFLOW__CORE__DAGS_FOLDER->concealed, AIRFLOW__CORE__FERNET_KEY->concealed, AIRFLOW__CORE__LOAD_EXAMPLES->concealed, AIRFLOW__CORE__EXECUTOR->concealed, AIRFLOW__CORE__SQL_ALCHEMY_CONN_CMD->concealed, AIRFLOW__DATABASE__SQL_ALCHEMY_CONN_CMD->concealed, AIRFLOW__LOGGING__COLORED_CONSOLE_LOG->concealed, AIRFLOW__LOGGING__DAG_PROCESSOR_LOG_TARGET->concealed, AIRFLOW__LOGGING__LOGGING_CONFIG_CLASS->concealed, AIRFLOW__KUBERNETES__AIRFLOW_CONFIGMAP->concealed, AIRFLOW__KUBERNETES__AIRFLOW_LOCAL_SETTINGS_CONFIGMAP->concealed, AIRFLOW__KUBERNETES__DELETE_WORKER_PODS->concealed, AIRFLOW__KUBERNETES_EXECUTOR__NAMESPACE->concealed, AIRFLOW__KUBERNETES_EXECUTOR__POD_TEMPLATE_FILE->concealed, AIRFLOW__KUBERNETES_EXECUTOR__WORKER_CONTAINER_REPOSITORY->concealed, AIRFLOW__KUBERNETES_EXECUTOR__WORKER_CONTAINER_TAG->concealed, AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL->concealed, AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK->concealed, AIRFLOW__WEBSERVER__BASE_URL->concealed, AIRFLOW__WEBSERVER__EXPOSE_CONFIG->concealed, AIRFLOW__WEBSERVER__SECRET_KEY->concealed
+[dry-run] ip_git-sync-config: PASSWORD in vault 'gke-prod-plt', fields: GIT_SYNC_PASSWORD->password, GIT_SYNC_REPO->concealed, GIT_SYNC_BRANCH->concealed, GIT_SYNC_USERNAME->concealed, GIT_SYNC_ROOT->concealed, GIT_SYNC_LINK->concealed, GIT_SYNC_DEST->concealed, GIT_SYNC_REV->concealed, GIT_SYNC_DEPTH->concealed, GIT_SYNC_PERIOD->concealed, GIT_SYNC_SYNC_TIMEOUT->concealed, GIT_SYNC_MAX_FAILURES->concealed, GIT_SYNC_ADD_USER->concealed, GIT_SYNC_KNOWN_HOSTS->concealed
+[dry-run] ip_ip-airflow-postgresql: PASSWORD in vault 'gke-prod-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] ip_sync-users: SECURE_NOTE in vault 'gke-prod-plt', fields: sync_users.py->notesPlain, +file name
+[dry-run] ip_config: PASSWORD in vault 'gke-test-plt', fields: DATABASE_PASSWORD_CMD->password, TZ->concealed, CONNECTION_CHECK_MAX_COUNT->concealed, DATABASE_HOST->concealed, DATABASE_PORT->concealed, DATABASE_DB->concealed, DATABASE_PROPERTIES->concealed, DATABASE_USER_CMD->concealed, DATABASE_SQLALCHEMY_CMD->concealed, DATABASE_CELERY_CMD->concealed, AIRFLOW__CORE__DAGS_FOLDER->concealed, AIRFLOW__CORE__FERNET_KEY->concealed, AIRFLOW__CORE__LOAD_EXAMPLES->concealed, AIRFLOW__CORE__EXECUTOR->concealed, AIRFLOW__CORE__SQL_ALCHEMY_CONN_CMD->concealed, AIRFLOW__DATABASE__SQL_ALCHEMY_CONN_CMD->concealed, AIRFLOW__LOGGING__COLORED_CONSOLE_LOG->concealed, AIRFLOW__LOGGING__DAG_PROCESSOR_LOG_TARGET->concealed, AIRFLOW__LOGGING__LOGGING_CONFIG_CLASS->concealed, AIRFLOW__KUBERNETES__AIRFLOW_CONFIGMAP->concealed, AIRFLOW__KUBERNETES__AIRFLOW_LOCAL_SETTINGS_CONFIGMAP->concealed, AIRFLOW__KUBERNETES__DELETE_WORKER_PODS->concealed, AIRFLOW__KUBERNETES_EXECUTOR__NAMESPACE->concealed, AIRFLOW__KUBERNETES_EXECUTOR__POD_TEMPLATE_FILE->concealed, AIRFLOW__KUBERNETES_EXECUTOR__WORKER_CONTAINER_REPOSITORY->concealed, AIRFLOW__KUBERNETES_EXECUTOR__WORKER_CONTAINER_TAG->concealed, AIRFLOW__SCHEDULER__DAG_DIR_LIST_INTERVAL->concealed, AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK->concealed, AIRFLOW__WEBSERVER__BASE_URL->concealed, AIRFLOW__WEBSERVER__EXPOSE_CONFIG->concealed, AIRFLOW__WEBSERVER__SECRET_KEY->concealed
+[dry-run] ip_git-sync-config: PASSWORD in vault 'gke-test-plt', fields: GIT_SYNC_PASSWORD->password, GIT_SYNC_REPO->concealed, GIT_SYNC_BRANCH->concealed, GIT_SYNC_USERNAME->concealed, GIT_SYNC_ROOT->concealed, GIT_SYNC_LINK->concealed, GIT_SYNC_DEST->concealed, GIT_SYNC_REV->concealed, GIT_SYNC_DEPTH->concealed, GIT_SYNC_PERIOD->concealed, GIT_SYNC_SYNC_TIMEOUT->concealed, GIT_SYNC_MAX_FAILURES->concealed, GIT_SYNC_ADD_USER->concealed, GIT_SYNC_KNOWN_HOSTS->concealed
+[dry-run] ip_ip-airflow-postgresql: PASSWORD in vault 'gke-test-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] ip_sync-users: SECURE_NOTE in vault 'gke-test-plt', fields: sync_users.py->notesPlain, +file name
+[dry-run] sp-workflows_argo-workflows-cloudsql-creds: LOGIN in vault 'gke-prod-plt', fields: username->username, password->password
+[dry-run] sp-workflows_argo-workflows-sso: PASSWORD in vault 'gke-prod-plt', fields: client-secret->password, client-id->concealed
+[dry-run] sp-workflows_dex: SECURE_NOTE in vault 'gke-prod-plt', fields: config.yaml->notesPlain, +file name
+[dry-run] sp-workflows_argo-workflows-cloudsql-creds: LOGIN in vault 'gke-test-plt', fields: username->username, password->password
+[dry-run] sp-workflows_argo-workflows-sso: PASSWORD in vault 'gke-test-plt', fields: client-secret->password, client-id->concealed
+[dry-run] sp-workflows_dex: SECURE_NOTE in vault 'gke-test-plt', fields: config.yaml->notesPlain, +file name
+[dry-run] ip_git-syncer: PASSWORD in vault 'gke-noenv-plt', fields: GITSYNC_PASSWORD->password, GITSYNC_REF->concealed, GITSYNC_USERNAME->concealed, GITSYNC_ROOT->concealed, GITSYNC_LINK->concealed, GITSYNC_DEPTH->concealed, GITSYNC_PERIOD->concealed, GITSYNC_SYNC_TIMEOUT->concealed, GITSYNC_MAX_FAILURES->concealed
+-- 50_support/git-syncer/overlays/prod/patch-secret.yaml: skipped, PATCH (listed as a patch by 50_support/git-syncer/overlays/prod/kustomization.yaml, not a full Secret)
+-- 50_support/git-syncer/overlays/test/patch-secret.yaml: skipped, PATCH (listed as a patch by 50_support/git-syncer/overlays/test/kustomization.yaml, not a full Secret)
+[dry-run] support_keycloak-selfsigned-tls-cert: DOCUMENT in vault 'gke-prod-plt', fields: tls.crt->document, tls.key->file
+[dry-run] support_keycloak-db-secret: LOGIN in vault 'gke-prod-plt', fields: username->username, password->password
+[dry-run] support_keycloak-postgresql: PASSWORD in vault 'gke-prod-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] support_keycloak-selfsigned-tls-cert: DOCUMENT in vault 'gke-test-plt', fields: tls.crt->document, tls.key->file
+[dry-run] support_keycloak-db-secret: LOGIN in vault 'gke-test-plt', fields: username->username, password->password
+[dry-run] support_keycloak-postgresql: PASSWORD in vault 'gke-test-plt', fields: POSTGRES_PASSWORD->password, POSTGRES_USER->concealed
+[dry-run] support_kube-version-sentinel: API_CREDENTIAL in vault 'gke-noenv-plt', fields: SLACK_TOKEN->credential, SLACK_CHANNEL->concealed, SLACK_MESSAGE->concealed
+[dry-run] support_scimsession: SECURE_NOTE in vault 'gke-noenv-plt', fields: scimsession->notesPlain, +file name
+[dry-run] support_workspace-credentials: SECURE_NOTE in vault 'gke-noenv-plt', fields: workspace-credentials.json->notesPlain, +file name
+[dry-run] support_workspace-settings: SECURE_NOTE in vault 'gke-noenv-plt', fields: workspace-settings.json->notesPlain, +file name
+[dry-run] support_op-scim-bearer-token: API_CREDENTIAL in vault 'gke-noenv-plt', fields: token->credential
+-- tf-sftp_tf-bb-sftp-rsa-key: skipped, IMPORT_MANUALLY
+-- tf-sftp_tf-ib-sftp-rsa-key: skipped, IMPORT_MANUALLY
+[dry-run] tf-sftp_tf-ib-sftp-gpg-key: DOCUMENT in vault 'gke-noenv-plt', fields: gpg-key.asc->document
+-- tf-sftp_tf-jpm-cashactivity-sgm-rclone-gdrive: several files, split into 2 items
+[dry-run] tf-sftp_tf-jpm-cashactivity-sgm-rclone-gdrive-rclone.conf: SECURE_NOTE in vault 'gke-noenv-plt', fields: rclone.conf->notesPlain, +file name
+[dry-run] tf-sftp_tf-jpm-cashactivity-sgm-rclone-gdrive-gsa-key.json: SECURE_NOTE in vault 'gke-noenv-plt', fields: gsa-key.json->notesPlain, +file name
+-- tf-sftp_tf-jpm-cd-reports-rclone-gdrive: several files, split into 2 items
+[dry-run] tf-sftp_tf-jpm-cd-reports-rclone-gdrive-rclone.conf: SECURE_NOTE in vault 'gke-noenv-plt', fields: rclone.conf->notesPlain, +file name
+[dry-run] tf-sftp_tf-jpm-cd-reports-rclone-gdrive-gsa-key.json: SECURE_NOTE in vault 'gke-noenv-plt', fields: gsa-key.json->notesPlain, +file name
+-- tf-sftp_tf-jpm-sftp-rsa-key: skipped, IMPORT_MANUALLY
+[dry-run] tf-sftp_tf-jpm-sftp-gpg-key: DOCUMENT in vault 'gke-noenv-plt', fields: gpg-key.asc->document
+-- tf-sftp_tf-mrx-sftp-rsa-key: skipped, IMPORT_MANUALLY
+-- tf-sftp_tf-mrx-rclone-gdrive: several files, split into 2 items
+[dry-run] tf-sftp_tf-mrx-rclone-gdrive-rclone.conf: SECURE_NOTE in vault 'gke-noenv-plt', fields: rclone.conf->notesPlain, +file name
+[dry-run] tf-sftp_tf-mrx-rclone-gdrive-gsa-key.json: SECURE_NOTE in vault 'gke-noenv-plt', fields: gsa-key.json->notesPlain, +file name
+[dry-run] tf-sftp_sftp-atmoz-config: PASSWORD in vault 'gke-prod-plt', fields: users.conf->password
+[dry-run] tf-sftp_sftp-atmoz-config: PASSWORD in vault 'gke-test-plt', fields: users.conf->password
+[dry-run] tf-sftp_sftpgo-config: SECURE_NOTE in vault 'gke-prod-plt', fields: sftpgo.json->notesPlain, +file name
+[dry-run] tf-sftp_sftpgo-load-data: SECURE_NOTE in vault 'gke-prod-plt', fields: sftpgo-load-data.json->notesPlain, +file name
+[dry-run] tf-sftp_sftpgo-config: SECURE_NOTE in vault 'gke-test-plt', fields: sftpgo.json->notesPlain, +file name
+[dry-run] tf-sftp_sftpgo-load-data: SECURE_NOTE in vault 'gke-test-plt', fields: sftpgo-load-data.json->notesPlain, +file name
+[dry-run] ingress_ip-data-api-digest-auth-users: SECURE_NOTE in vault 'gke-prod-plt', fields: users->notesPlain, +file name
+[dry-run] ingress_ip-subscripted-basic-auth-users: SECURE_NOTE in vault 'gke-prod-plt', fields: users->notesPlain, +file name
+[dry-run] ingress_ip-subscripted-basic-auth-users: SECURE_NOTE in vault 'gke-test-plt', fields: users->notesPlain, +file name
+[dry-run] tailscale_tailscale-operator-oauth: PASSWORD in vault 'gke-cicd-plt', fields: client_secret->password, client_id->concealed
+[dry-run] tailscale_tailscale-operator-oauth: PASSWORD in vault 'gke-prod-plt', fields: client_secret->password, client_id->concealed
+[dry-run] tailscale_tailscale-exporter: PASSWORD in vault 'gke-test-plt', fields: TAILSCALE_OAUTH_CLIENT_SECRET->password, TAILSCALE_OAUTH_CLIENT_ID->concealed, TAILSCALE_TAILNET->concealed
+[dry-run] tailscale_tailscale-operator-oauth: PASSWORD in vault 'gke-test-plt', fields: client_secret->password, client_id->concealed
+[dry-run] support_postgresql-keycloak-backup: PASSWORD in vault 'gke-prod-plt', fields: PGSQL_HOST->password, PGSQL_PORT->concealed, PGSQL_SINGLE_DB->concealed, PGSQL_ROLE->concealed, GCS_BUCKET_NAME->concealed, GCS_BUCKET_BACKUP_PATH->concealed
+-- support_backup-pg-creds: skipped, EMPTY (no data)
+[dry-run] support_postgresql-keycloak-backup: PASSWORD in vault 'gke-test-plt', fields: PGSQL_HOST->password, PGSQL_PORT->concealed, PGSQL_SINGLE_DB->concealed, PGSQL_ROLE->concealed, GCS_BUCKET_NAME->concealed, GCS_BUCKET_BACKUP_PATH->concealed
+-- support_backup-pg-creds: skipped, EMPTY (no data)
+[dry-run] monitoring_backup: PASSWORD in vault 'gke-cicd-plt', fields: GRAFANA_PASSWORD->password, GRAFANA_URL->concealed, GRAFANA_USERNAME->concealed, GCS_BUCKET_NAME->concealed, GCS_BUCKET_BACKUP_PATH->concealed
+[dry-run] monitoring_backup: PASSWORD in vault 'gke-prod-plt', fields: GRAFANA_PASSWORD->password, GRAFANA_URL->concealed, GRAFANA_USERNAME->concealed, GCS_BUCKET_NAME->concealed, GCS_BUCKET_BACKUP_PATH->concealed
+[dry-run] monitoring_backup: PASSWORD in vault 'gke-test-plt', fields: GRAFANA_PASSWORD->password, GRAFANA_URL->concealed, GRAFANA_USERNAME->concealed, GCS_BUCKET_NAME->concealed, GCS_BUCKET_BACKUP_PATH->concealed
+[dry-run] support_github-backup-token: LOGIN in vault 'gke-cicd-plt', fields: username->username, email->concealed, token->concealed
+[dry-run] support_consul-support-backup: PASSWORD in vault 'gke-prod-plt', fields: CONSUL_BACKUP_PASSPHRASE->password, CONSUL_URL->concealed, GCS_BUCKET_NAME->concealed, GCS_BUCKET_BACKUP_PATH->concealed
+[dry-run] support_consul-support-backup: PASSWORD in vault 'gke-test-plt', fields: CONSUL_BACKUP_PASSPHRASE->password, CONSUL_URL->concealed, GCS_BUCKET_NAME->concealed, GCS_BUCKET_BACKUP_PATH->concealed
+== step 2/3: convert Secrets to ExternalSecrets
+[dry-run] would write 11_security/kubescape/base/common/externalsecret.yaml
+[dry-run] would write 11_security/kubescape/base/common/kustomization.yaml
+[dry-run] would write 20_logging/10_loki/overlays/prod/read/kustomization.yaml
+[dry-run] would write 20_logging/10_loki/overlays/prod/read/read-externalsecret.yaml
+[dry-run] would write 20_logging/10_loki/overlays/prod/write/kustomization.yaml
+[dry-run] would write 20_logging/10_loki/overlays/prod/write/write-externalsecret.yaml
+[dry-run] would write 20_logging/10_loki/overlays/test/read/kustomization.yaml
+[dry-run] would write 20_logging/10_loki/overlays/test/read/read-externalsecret.yaml
+[dry-run] would write 20_logging/10_loki/overlays/test/write/kustomization.yaml
+[dry-run] would write 20_logging/10_loki/overlays/test/write/write-externalsecret.yaml
+[dry-run] would write 21_monitoring/botkube/overlays/cicd/externalsecret.yaml
+[dry-run] would write 21_monitoring/botkube/overlays/cicd/kustomization.yaml
+[dry-run] would write 21_monitoring/botkube/overlays/prod/externalsecret.yaml
+[dry-run] would write 21_monitoring/botkube/overlays/prod/kustomization.yaml
+[dry-run] would write 21_monitoring/botkube/overlays/test/externalsecret.yaml
+[dry-run] would write 21_monitoring/botkube/overlays/test/kustomization.yaml
+[dry-run] would write 21_monitoring/cloudsql-exporter/overlays/cicd/postgresql/externalsecret.yaml
+[dry-run] would write 21_monitoring/cloudsql-exporter/overlays/cicd/postgresql/kustomization.yaml
+[dry-run] would write 21_monitoring/cloudsql-exporter/overlays/prod/postgresql/externalsecret.yaml
+[dry-run] would write 21_monitoring/cloudsql-exporter/overlays/prod/postgresql/kustomization.yaml
+[dry-run] would write 21_monitoring/cloudsql-exporter/overlays/prod/sql-server/externalsecret.yaml
+[dry-run] would write 21_monitoring/cloudsql-exporter/overlays/prod/sql-server/kustomization.yaml
+[dry-run] would write 21_monitoring/cloudsql-exporter/overlays/test/postgresql/externalsecret.yaml
+[dry-run] would write 21_monitoring/cloudsql-exporter/overlays/test/postgresql/kustomization.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/cicd/env-vars-externalsecret.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/cicd/externalsecret.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/cicd/grafana-ini-externalsecret.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/cicd/kustomization.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/prod/env-vars-externalsecret.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/prod/externalsecret.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/prod/grafana-ini-externalsecret.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/prod/kustomization.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/test/env-vars-externalsecret.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/test/externalsecret.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/test/grafana-ini-externalsecret.yaml
+[dry-run] would write 21_monitoring/grafana/overlays/test/kustomization.yaml
+[dry-run] would write 21_monitoring/perses-metrics-usage/overlays/cicd/kustomization.yaml
+[dry-run] would write 21_monitoring/perses-metrics-usage/overlays/cicd/perses-metrics-usage-externalsecret.yaml
+[dry-run] would write 21_monitoring/perses-metrics-usage/overlays/prod/kustomization.yaml
+[dry-run] would write 21_monitoring/perses-metrics-usage/overlays/prod/perses-metrics-usage-externalsecret.yaml
+[dry-run] would write 21_monitoring/prom-analytics-proxy/overlays/cicd/kustomization.yaml
+[dry-run] would write 21_monitoring/prom-analytics-proxy/overlays/cicd/prom-analytics-proxy-externalsecret.yaml
+[dry-run] would write 21_monitoring/prom-analytics-proxy/overlays/prod/kustomization.yaml
+[dry-run] would write 21_monitoring/prom-analytics-proxy/overlays/prod/prom-analytics-proxy-externalsecret.yaml
+[dry-run] would write 30_brokers/kafka/redpanda-console/externalsecret.yaml
+[dry-run] would write 30_brokers/kafka/redpanda-console/kustomization.yaml
+[dry-run] would write 40_databases/mongodb-community/overlays/prod/tf-exx/externalsecret.yaml
+[dry-run] would write 40_databases/mongodb-community/overlays/prod/tf-exx/kustomization.yaml
+[dry-run] would write 40_databases/mongodb-community/overlays/test/qr/externalsecret.yaml
+[dry-run] would write 40_databases/mongodb-community/overlays/test/qr/kustomization.yaml
+[dry-run] would write 40_databases/mongodb-community/overlays/test/tf-exx/externalsecret.yaml
+[dry-run] would write 40_databases/mongodb-community/overlays/test/tf-exx/kustomization.yaml
+[dry-run] would write 40_databases/mongodb/ip/base/externalsecret.yaml
+[dry-run] would write 40_databases/mongodb/ip/base/kustomization.yaml
+[dry-run] would write 40_databases/mongodb/mst/base/externalsecret.yaml
+[dry-run] would write 40_databases/mongodb/mst/base/kustomization.yaml
+[dry-run] would write 40_databases/mongodb/sp/base/externalsecret.yaml
+[dry-run] would write 40_databases/mongodb/sp/base/kustomization.yaml
+[dry-run] would write 40_databases/mongodb/tee/base/externalsecret.yaml
+[dry-run] would write 40_databases/mongodb/tee/base/kustomization.yaml
+[dry-run] would write 40_databases/mongodb/ts/base/externalsecret.yaml
+[dry-run] would write 40_databases/mongodb/ts/base/kustomization.yaml
+[dry-run] would write 40_databases/postgresql/ast/overlays/prod/externalsecret.yaml
+[dry-run] would write 40_databases/postgresql/ast/overlays/prod/kustomization.yaml
+[dry-run] would write 40_databases/postgresql/ast/overlays/test/externalsecret.yaml
+[dry-run] would write 40_databases/postgresql/ast/overlays/test/kustomization.yaml
+[dry-run] would write 40_databases/postgresql/ip/overlays/prod/externalsecret.yaml
+[dry-run] would write 40_databases/postgresql/ip/overlays/prod/kustomization.yaml
+[dry-run] would write 40_databases/postgresql/ip/overlays/test/externalsecret.yaml
+[dry-run] would write 40_databases/postgresql/ip/overlays/test/kustomization.yaml
+[dry-run] would write 50_support/airflow/base/db-migrations/externalsecret.yaml
+[dry-run] would write 50_support/airflow/base/db-migrations/kustomization.yaml
+[dry-run] would write 50_support/airflow/base/webserver/externalsecret.yaml
+[dry-run] would write 50_support/airflow/base/webserver/kustomization.yaml
+[dry-run] would write 50_support/airflow/overlays/prod/common/externalsecret.yaml
+[dry-run] would write 50_support/airflow/overlays/prod/common/kustomization.yaml
+[dry-run] would write 50_support/airflow/overlays/prod/postgresql/externalsecret.yaml
+[dry-run] would write 50_support/airflow/overlays/prod/postgresql/kustomization.yaml
+[dry-run] would write 50_support/airflow/overlays/prod/sync-users/externalsecret.yaml
+[dry-run] would write 50_support/airflow/overlays/prod/sync-users/kustomization.yaml
+[dry-run] would write 50_support/airflow/overlays/test/common/externalsecret.yaml
+[dry-run] would write 50_support/airflow/overlays/test/common/kustomization.yaml
+[dry-run] would write 50_support/airflow/overlays/test/postgresql/externalsecret.yaml
+[dry-run] would write 50_support/airflow/overlays/test/postgresql/kustomization.yaml
+[dry-run] would write 50_support/airflow/overlays/test/sync-users/externalsecret.yaml
+[dry-run] would write 50_support/airflow/overlays/test/sync-users/kustomization.yaml
+[dry-run] would write 50_support/argo-workflows/sp/overlays/prod/config/externalsecret.yaml
+[dry-run] would write 50_support/argo-workflows/sp/overlays/prod/config/kustomization.yaml
+[dry-run] would write 50_support/argo-workflows/sp/overlays/prod/dex/dex-externalsecret.yaml
+[dry-run] would write 50_support/argo-workflows/sp/overlays/prod/dex/kustomization.yaml
+[dry-run] would write 50_support/argo-workflows/sp/overlays/test/config/externalsecret.yaml
+[dry-run] would write 50_support/argo-workflows/sp/overlays/test/config/kustomization.yaml
+[dry-run] would write 50_support/argo-workflows/sp/overlays/test/dex/dex-externalsecret.yaml
+[dry-run] would write 50_support/argo-workflows/sp/overlays/test/dex/kustomization.yaml
+[dry-run] would write 50_support/git-syncer/base/externalsecret.yaml
+[dry-run] would write 50_support/git-syncer/base/kustomization.yaml
+[dry-run] would write 50_support/keycloak/overlays/prod/keycloak/externalsecret.yaml
+[dry-run] would write 50_support/keycloak/overlays/prod/keycloak/kustomization.yaml
+[dry-run] would write 50_support/keycloak/overlays/prod/postgresql/externalsecret.yaml
+[dry-run] would write 50_support/keycloak/overlays/prod/postgresql/kustomization.yaml
+[dry-run] would write 50_support/keycloak/overlays/test/keycloak/externalsecret.yaml
+[dry-run] would write 50_support/keycloak/overlays/test/keycloak/kustomization.yaml
+[dry-run] would write 50_support/keycloak/overlays/test/postgresql/externalsecret.yaml
+[dry-run] would write 50_support/keycloak/overlays/test/postgresql/kustomization.yaml
+[dry-run] would write 50_support/kube-version-sentinel/externalsecret.yaml
+[dry-run] would write 50_support/kube-version-sentinel/kustomization.yaml
+[dry-run] would write 50_support/op-scim/scim/externalsecret.yaml
+[dry-run] would write 50_support/op-scim/scim/kustomization.yaml
+[dry-run] would write 50_support/tf-data-providers/interactive-brokers/kustomization.yaml
+[dry-run] would write 50_support/tf-data-providers/interactive-brokers/sftp-gpg-key-externalsecret.yaml
+[dry-run] would write 50_support/tf-data-providers/jpmorgan/cashactivity-rclone-gdrive/externalsecret.yaml
+[dry-run] would write 50_support/tf-data-providers/jpmorgan/cashactivity-rclone-gdrive/kustomization.yaml
+[dry-run] would write 50_support/tf-data-providers/jpmorgan/cd-reports-rclone-gdrive/externalsecret.yaml
+[dry-run] would write 50_support/tf-data-providers/jpmorgan/cd-reports-rclone-gdrive/kustomization.yaml
+[dry-run] would write 50_support/tf-data-providers/jpmorgan/kustomization.yaml
+[dry-run] would write 50_support/tf-data-providers/jpmorgan/sftp-gpg-key-externalsecret.yaml
+[dry-run] would write 50_support/tf-data-providers/marex/rclone-gdrive/externalsecret.yaml
+[dry-run] would write 50_support/tf-data-providers/marex/rclone-gdrive/kustomization.yaml
+[dry-run] would write 50_support/tf-sftp-atmoz/overlays/prod/externalsecret.yaml
+[dry-run] would write 50_support/tf-sftp-atmoz/overlays/prod/kustomization.yaml
+[dry-run] would write 50_support/tf-sftp-atmoz/overlays/test/externalsecret.yaml
+[dry-run] would write 50_support/tf-sftp-atmoz/overlays/test/kustomization.yaml
+[dry-run] would write 50_support/tf-sftpgo/overlays/prod/kustomization.yaml
+[dry-run] would write 50_support/tf-sftpgo/overlays/prod/sftpgo-config-externalsecret.yaml
+[dry-run] would write 50_support/tf-sftpgo/overlays/prod/sftpgo-load-data-externalsecret.yaml
+[dry-run] would write 50_support/tf-sftpgo/overlays/test/kustomization.yaml
+[dry-run] would write 50_support/tf-sftpgo/overlays/test/sftpgo-config-externalsecret.yaml
+[dry-run] would write 50_support/tf-sftpgo/overlays/test/sftpgo-load-data-externalsecret.yaml
+[dry-run] would write 60_networking/traefik/overlays/prod/middlewares/ip-data-api-externalsecret.yaml
+[dry-run] would write 60_networking/traefik/overlays/prod/middlewares/ip-subscripted-externalsecret.yaml
+[dry-run] would write 60_networking/traefik/overlays/prod/middlewares/kustomization.yaml
+[dry-run] would write 60_networking/traefik/overlays/test/middlewares/ip-subscripted-externalsecret.yaml
+[dry-run] would write 60_networking/traefik/overlays/test/middlewares/kustomization.yaml
+[dry-run] would write 60_networking/vpn/tailscale/overlays/cicd/externalsecret.yaml
+[dry-run] would write 60_networking/vpn/tailscale/overlays/cicd/kustomization.yaml
+[dry-run] would write 60_networking/vpn/tailscale/overlays/prod/externalsecret.yaml
+[dry-run] would write 60_networking/vpn/tailscale/overlays/prod/kustomization.yaml
+[dry-run] would write 60_networking/vpn/tailscale/overlays/test/exporter/externalsecret.yaml
+[dry-run] would write 60_networking/vpn/tailscale/overlays/test/exporter/kustomization.yaml
+[dry-run] would write 60_networking/vpn/tailscale/overlays/test/externalsecret.yaml
+[dry-run] would write 60_networking/vpn/tailscale/overlays/test/kustomization.yaml
+[dry-run] would write 90_backup/databases/overlays/prod/postgresql/keycloak/backup-externalsecret.yaml
+[dry-run] would write 90_backup/databases/overlays/prod/postgresql/keycloak/kustomization.yaml
+[dry-run] would write 90_backup/databases/overlays/test/postgresql/keycloak/backup-externalsecret.yaml
+[dry-run] would write 90_backup/databases/overlays/test/postgresql/keycloak/kustomization.yaml
+[dry-run] would write 90_backup/monitoring/overlays/cicd/grafana/backup-externalsecret.yaml
+[dry-run] would write 90_backup/monitoring/overlays/cicd/grafana/kustomization.yaml
+[dry-run] would write 90_backup/monitoring/overlays/prod/grafana/backup-externalsecret.yaml
+[dry-run] would write 90_backup/monitoring/overlays/prod/grafana/kustomization.yaml
+[dry-run] would write 90_backup/monitoring/overlays/test/grafana/backup-externalsecret.yaml
+[dry-run] would write 90_backup/monitoring/overlays/test/grafana/kustomization.yaml
+[dry-run] would write 90_backup/support/overlays/cicd/github/externalsecret.yaml
+[dry-run] would write 90_backup/support/overlays/cicd/github/kustomization.yaml
+[dry-run] would write 90_backup/support/overlays/prod/consul/backup-externalsecret.yaml
+[dry-run] would write 90_backup/support/overlays/prod/consul/kustomization.yaml
+[dry-run] would write 90_backup/support/overlays/test/consul/backup-externalsecret.yaml
+[dry-run] would write 90_backup/support/overlays/test/consul/kustomization.yaml
+== step 3/3: delete Secrets
+would delete file: 11_security/kubescape/base/common/secret.yaml <- secret:cloud-secret
+would delete file: 21_monitoring/botkube/overlays/cicd/secret.yaml <- secret:botkube-communication
+would delete file: 21_monitoring/botkube/overlays/prod/secret.yaml <- secret:botkube-communication
+would delete file: 21_monitoring/botkube/overlays/test/secret.yaml <- secret:botkube-communication
+would delete file: 21_monitoring/cloudsql-exporter/overlays/cicd/postgresql/secret.yaml <- secret:cloudsql-exporter
+would delete file: 21_monitoring/cloudsql-exporter/overlays/prod/postgresql/secret.yaml <- secret:cloudsql-exporter
+would delete file: 21_monitoring/cloudsql-exporter/overlays/prod/sql-server/secret.yaml <- secret:cloudsql-exporter
+would delete file: 21_monitoring/cloudsql-exporter/overlays/test/postgresql/secret.yaml <- secret:cloudsql-exporter
+would delete document: 21_monitoring/grafana/overlays/cicd/env-vars.yaml <- secret:grafana-env-vars
+would delete file: 21_monitoring/grafana/overlays/cicd/secret.yaml <- secret:grafana-postgresql
+would delete document: 21_monitoring/grafana/overlays/prod/env-vars.yaml <- secret:grafana-env-vars
+would delete file: 21_monitoring/grafana/overlays/prod/secret.yaml <- secret:grafana-postgresql
+would delete document: 21_monitoring/grafana/overlays/test/env-vars.yaml <- secret:grafana-env-vars
+would delete file: 21_monitoring/grafana/overlays/test/secret.yaml <- secret:grafana-postgresql
+would delete file: 30_brokers/kafka/redpanda-console/secret.yaml <- secret:redpanda-console
+would delete file: 40_databases/mongodb/ip/base/secret.yaml <- secret:mongodb-metrics
+would delete file: 40_databases/mongodb/mst/base/secret.yaml <- secret:mongodb-metrics
+would delete file: 40_databases/mongodb/sp/base/secret.yaml <- secret:mongodb
+would delete file: 40_databases/mongodb/tee/base/secret.yaml <- secret:mongodb
+would delete file: 40_databases/mongodb/ts/base/secret.yaml <- secret:mongodb
+would delete file: 40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml <- secret:tf-exx-mongodb-admin-init-pw
+would delete file: 40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml <- secret:tf-exx-mongodb-pfernandez-init-pw
+would delete file: 40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml <- secret:tf-exx-mongodb-vradu-init-pw
+would delete file: 40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml <- secret:tf-exx-mongodb-tf-exx-exec-svc-init-pw
+would delete file: 40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml <- secret:tf-exx-mongodb-tf-exx-data-svc-read-init-pw
+would delete file: 40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml <- secret:tf-exx-mongodb-metrics-init-pw
+would delete file: 40_databases/mongodb-community/overlays/test/qr/secret.yaml <- secret:qr-mongodb-rbeeli-creds
+would delete file: 40_databases/mongodb-community/overlays/test/qr/secret.yaml <- secret:qr-mongodb-mfoehr-creds
+would delete file: 40_databases/mongodb-community/overlays/test/qr/secret.yaml <- secret:qr-mongodb-skorzen-creds
+would delete file: 40_databases/mongodb-community/overlays/test/qr/secret.yaml <- secret:qr-mongodb-dackerer-creds
+would delete file: 40_databases/mongodb-community/overlays/test/qr/secret.yaml <- secret:qr-mongodb-pduce-creds
+would delete file: 40_databases/mongodb-community/overlays/test/qr/secret.yaml <- secret:qr-mongodb-quant-research-creds
+would delete file: 40_databases/mongodb-community/overlays/test/qr/secret.yaml <- secret:qr-mongodb-metrics-creds
+would delete file: 40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml <- secret:tf-exx-mongodb-admin-init-pw
+would delete file: 40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml <- secret:tf-exx-mongodb-pfernandez-init-pw
+would delete file: 40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml <- secret:tf-exx-mongodb-vradu-init-pw
+would delete file: 40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml <- secret:tf-exx-mongodb-jrenard-init-pw
+would delete file: 40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml <- secret:tf-exx-mongodb-tf-exx-exec-svc-init-pw
+would delete file: 40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml <- secret:tf-exx-mongodb-tf-exx-data-svc-read-init-pw
+would delete file: 40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml <- secret:tf-exx-mongodb-metrics-init-pw
+would delete file: 40_databases/postgresql/ast/overlays/prod/secret.yaml <- secret:postgresql
+would delete file: 40_databases/postgresql/ast/overlays/test/secret.yaml <- secret:postgresql
+would delete file: 40_databases/postgresql/ip/overlays/prod/secret.yaml <- secret:postgresql
+would delete file: 40_databases/postgresql/ip/overlays/test/secret.yaml <- secret:postgresql
+would delete file: 50_support/airflow/base/db-migrations/secret.yaml <- secret:db-migrations
+would delete file: 50_support/airflow/base/webserver/secret.yaml <- secret:webserver-config
+would delete file: 50_support/airflow/overlays/prod/common/secret.yaml <- secret:config
+would delete file: 50_support/airflow/overlays/prod/common/secret.yaml <- secret:git-sync-config
+would delete file: 50_support/airflow/overlays/prod/postgresql/secret.yaml <- secret:postgresql
+would delete file: 50_support/airflow/overlays/prod/sync-users/secret.yaml <- secret:sync-users
+would delete file: 50_support/airflow/overlays/test/common/secret.yaml <- secret:config
+would delete file: 50_support/airflow/overlays/test/common/secret.yaml <- secret:git-sync-config
+would delete file: 50_support/airflow/overlays/test/postgresql/secret.yaml <- secret:postgresql
+would delete file: 50_support/airflow/overlays/test/sync-users/secret.yaml <- secret:sync-users
+would delete file: 50_support/argo-workflows/sp/overlays/prod/config/secret.yaml <- secret:argo-workflows-cloudsql-creds
+would delete file: 50_support/argo-workflows/sp/overlays/prod/config/secret.yaml <- secret:argo-workflows-sso
+would delete file: 50_support/argo-workflows/sp/overlays/test/config/secret.yaml <- secret:argo-workflows-cloudsql-creds
+would delete file: 50_support/argo-workflows/sp/overlays/test/config/secret.yaml <- secret:argo-workflows-sso
+would delete file: 50_support/git-syncer/base/secret.yaml <- secret:git-syncer
+would delete file: 50_support/keycloak/overlays/prod/keycloak/secret.yaml <- secret:keycloak-selfsigned-tls-cert
+would delete file: 50_support/keycloak/overlays/prod/keycloak/secret.yaml <- secret:keycloak-db-secret
+would delete file: 50_support/keycloak/overlays/prod/postgresql/secret.yaml <- secret:keycloak-postgresql
+would delete file: 50_support/keycloak/overlays/test/keycloak/secret.yaml <- secret:keycloak-selfsigned-tls-cert
+would delete file: 50_support/keycloak/overlays/test/keycloak/secret.yaml <- secret:keycloak-db-secret
+would delete file: 50_support/keycloak/overlays/test/postgresql/secret.yaml <- secret:keycloak-postgresql
+would delete file: 50_support/kube-version-sentinel/secret.yaml <- secret:kube-version-sentinel
+would delete file: 50_support/op-scim/scim/secret.yaml <- secret:scimsession
+would delete file: 50_support/op-scim/scim/secret.yaml <- secret:workspace-credentials
+would delete file: 50_support/op-scim/scim/secret.yaml <- secret:workspace-settings
+would delete file: 50_support/op-scim/scim/secret.yaml <- secret:op-scim-bearer-token
+would delete file: 50_support/tf-data-providers/jpmorgan/cashactivity-rclone-gdrive/secret.yaml <- secret:rclone-gdrive
+would delete file: 50_support/tf-data-providers/jpmorgan/cd-reports-rclone-gdrive/secret.yaml <- secret:rclone-gdrive
+would delete file: 50_support/tf-data-providers/marex/rclone-gdrive/secret.yaml <- secret:rclone-gdrive
+would delete file: 50_support/tf-sftp-atmoz/overlays/prod/secret.yaml <- secret:sftp-atmoz-config
+would delete file: 50_support/tf-sftp-atmoz/overlays/test/secret.yaml <- secret:sftp-atmoz-config
+would delete document: 60_networking/traefik/overlays/prod/middlewares/ip-data-api.yaml <- secret:ip-data-api-digest-auth-users
+would delete document: 60_networking/traefik/overlays/prod/middlewares/ip-subscripted.yaml <- secret:ip-subscripted-basic-auth-users
+would delete document: 60_networking/traefik/overlays/test/middlewares/ip-subscripted.yaml <- secret:ip-subscripted-basic-auth-users
+would delete file: 60_networking/vpn/tailscale/overlays/cicd/secret.yaml <- secret:tailscale-operator-oauth
+would delete file: 60_networking/vpn/tailscale/overlays/prod/secret.yaml <- secret:tailscale-operator-oauth
+would delete file: 60_networking/vpn/tailscale/overlays/test/exporter/secret.yaml <- secret:tailscale-exporter
+would delete file: 60_networking/vpn/tailscale/overlays/test/secret.yaml <- secret:tailscale-operator-oauth
+would delete file: 90_backup/support/overlays/cicd/github/secret.yaml <- secret:github-backup-token
+would delete generator: 20_logging/10_loki/overlays/prod/read/kustomization.yaml#read
+would delete generator: 20_logging/10_loki/overlays/prod/write/kustomization.yaml#write
+would delete generator: 20_logging/10_loki/overlays/test/read/kustomization.yaml#read
+would delete generator: 20_logging/10_loki/overlays/test/write/kustomization.yaml#write
+would delete generator: 21_monitoring/grafana/overlays/cicd/kustomization.yaml#grafana-ini
+would delete generator: 21_monitoring/grafana/overlays/prod/kustomization.yaml#grafana-ini
+would delete generator: 21_monitoring/grafana/overlays/test/kustomization.yaml#grafana-ini
+would delete generator: 21_monitoring/perses-metrics-usage/overlays/cicd/kustomization.yaml#perses-metrics-usage
+would delete generator: 21_monitoring/perses-metrics-usage/overlays/prod/kustomization.yaml#perses-metrics-usage
+would delete generator: 21_monitoring/prom-analytics-proxy/overlays/cicd/kustomization.yaml#prom-analytics-proxy
+would delete generator: 21_monitoring/prom-analytics-proxy/overlays/prod/kustomization.yaml#prom-analytics-proxy
+would delete generator: 50_support/argo-workflows/sp/overlays/prod/dex/kustomization.yaml#dex
+would delete generator: 50_support/argo-workflows/sp/overlays/test/dex/kustomization.yaml#dex
+would delete generator: 50_support/tf-data-providers/interactive-brokers/kustomization.yaml#sftp-gpg-key
+would delete generator: 50_support/tf-data-providers/jpmorgan/kustomization.yaml#sftp-gpg-key
+would delete generator: 50_support/tf-sftpgo/overlays/prod/kustomization.yaml#sftpgo-config
+would delete generator: 50_support/tf-sftpgo/overlays/prod/kustomization.yaml#sftpgo-load-data
+would delete generator: 50_support/tf-sftpgo/overlays/test/kustomization.yaml#sftpgo-config
+would delete generator: 50_support/tf-sftpgo/overlays/test/kustomization.yaml#sftpgo-load-data
+would delete generator: 90_backup/databases/overlays/prod/postgresql/keycloak/kustomization.yaml#backup
+would delete generator: 90_backup/databases/overlays/test/postgresql/keycloak/kustomization.yaml#backup
+would delete generator: 90_backup/monitoring/overlays/cicd/grafana/kustomization.yaml#backup
+would delete generator: 90_backup/monitoring/overlays/prod/grafana/kustomization.yaml#backup
+would delete generator: 90_backup/monitoring/overlays/test/grafana/kustomization.yaml#backup
+would delete generator: 90_backup/support/overlays/prod/consul/kustomization.yaml#backup
+would delete generator: 90_backup/support/overlays/test/consul/kustomization.yaml#backup
+would delete file: 20_logging/10_loki/overlays/prod/read/loki.yaml <- generator:20_logging/10_loki/overlays/prod/read/kustomization.yaml#read
+would delete file: 20_logging/10_loki/overlays/prod/write/loki.yaml <- generator:20_logging/10_loki/overlays/prod/write/kustomization.yaml#write
+would delete file: 20_logging/10_loki/overlays/test/read/loki.yaml <- generator:20_logging/10_loki/overlays/test/read/kustomization.yaml#read
+would delete file: 20_logging/10_loki/overlays/test/write/loki.yaml <- generator:20_logging/10_loki/overlays/test/write/kustomization.yaml#write
+would delete file: 21_monitoring/grafana/overlays/cicd/grafana.ini <- generator:21_monitoring/grafana/overlays/cicd/kustomization.yaml#grafana-ini
+would delete file: 21_monitoring/grafana/overlays/prod/grafana.ini <- generator:21_monitoring/grafana/overlays/prod/kustomization.yaml#grafana-ini
+would delete file: 21_monitoring/grafana/overlays/test/grafana.ini <- generator:21_monitoring/grafana/overlays/test/kustomization.yaml#grafana-ini
+would delete file: 21_monitoring/perses-metrics-usage/overlays/cicd/config.yaml <- generator:21_monitoring/perses-metrics-usage/overlays/cicd/kustomization.yaml#perses-metrics-usage
+would delete file: 21_monitoring/perses-metrics-usage/overlays/prod/config.yaml <- generator:21_monitoring/perses-metrics-usage/overlays/prod/kustomization.yaml#perses-metrics-usage
+would delete file: 21_monitoring/prom-analytics-proxy/overlays/cicd/config.yaml <- generator:21_monitoring/prom-analytics-proxy/overlays/cicd/kustomization.yaml#prom-analytics-proxy
+would delete file: 21_monitoring/prom-analytics-proxy/overlays/prod/config.yaml <- generator:21_monitoring/prom-analytics-proxy/overlays/prod/kustomization.yaml#prom-analytics-proxy
+would delete file: 50_support/argo-workflows/sp/overlays/prod/dex/config.yaml <- generator:50_support/argo-workflows/sp/overlays/prod/dex/kustomization.yaml#dex
+would delete file: 50_support/argo-workflows/sp/overlays/test/dex/config.yaml <- generator:50_support/argo-workflows/sp/overlays/test/dex/kustomization.yaml#dex
+would delete file: 50_support/tf-data-providers/interactive-brokers/gpg-key.asc <- generator:50_support/tf-data-providers/interactive-brokers/kustomization.yaml#sftp-gpg-key
+would delete file: 50_support/tf-data-providers/jpmorgan/gpg-key.asc <- generator:50_support/tf-data-providers/jpmorgan/kustomization.yaml#sftp-gpg-key
+would delete file: 50_support/tf-sftpgo/overlays/prod/sftpgo.json <- generator:50_support/tf-sftpgo/overlays/prod/kustomization.yaml#sftpgo-config
+would delete file: 50_support/tf-sftpgo/overlays/prod/sftpgo-load-data.json <- generator:50_support/tf-sftpgo/overlays/prod/kustomization.yaml#sftpgo-load-data
+would delete file: 50_support/tf-sftpgo/overlays/test/sftpgo.json <- generator:50_support/tf-sftpgo/overlays/test/kustomization.yaml#sftpgo-config
+would delete file: 50_support/tf-sftpgo/overlays/test/sftpgo-load-data.json <- generator:50_support/tf-sftpgo/overlays/test/kustomization.yaml#sftpgo-load-data
+would delete file: 90_backup/databases/overlays/prod/postgresql/keycloak/config.properties <- generator:90_backup/databases/overlays/prod/postgresql/keycloak/kustomization.yaml#backup
+would delete file: 90_backup/databases/overlays/test/postgresql/keycloak/config.properties <- generator:90_backup/databases/overlays/test/postgresql/keycloak/kustomization.yaml#backup
+would delete file: 90_backup/monitoring/overlays/cicd/grafana/config.properties <- generator:90_backup/monitoring/overlays/cicd/grafana/kustomization.yaml#backup
+would delete file: 90_backup/monitoring/overlays/prod/grafana/config.properties <- generator:90_backup/monitoring/overlays/prod/grafana/kustomization.yaml#backup
+would delete file: 90_backup/monitoring/overlays/test/grafana/config.properties <- generator:90_backup/monitoring/overlays/test/grafana/kustomization.yaml#backup
+would delete file: 90_backup/support/overlays/prod/consul/config.properties <- generator:90_backup/support/overlays/prod/consul/kustomization.yaml#backup
+would delete file: 90_backup/support/overlays/test/consul/config.properties <- generator:90_backup/support/overlays/test/consul/kustomization.yaml#backup
+would delete entry: 11_security/kubescape/base/common/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/botkube/overlays/cicd/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/botkube/overlays/prod/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/botkube/overlays/test/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/cloudsql-exporter/overlays/cicd/postgresql/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/cloudsql-exporter/overlays/prod/postgresql/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/cloudsql-exporter/overlays/prod/sql-server/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/cloudsql-exporter/overlays/test/postgresql/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/grafana/overlays/cicd/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/grafana/overlays/prod/kustomization.yaml <- secret.yaml
+would delete entry: 21_monitoring/grafana/overlays/test/kustomization.yaml <- secret.yaml
+would delete entry: 30_brokers/kafka/redpanda-console/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/mongodb/ip/base/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/mongodb/mst/base/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/mongodb/sp/base/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/mongodb/tee/base/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/mongodb/ts/base/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/mongodb-community/overlays/prod/tf-exx/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/mongodb-community/overlays/test/qr/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/mongodb-community/overlays/test/tf-exx/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/postgresql/ast/overlays/prod/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/postgresql/ast/overlays/test/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/postgresql/ip/overlays/prod/kustomization.yaml <- secret.yaml
+would delete entry: 40_databases/postgresql/ip/overlays/test/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/airflow/base/db-migrations/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/airflow/base/webserver/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/airflow/overlays/prod/common/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/airflow/overlays/prod/postgresql/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/airflow/overlays/prod/sync-users/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/airflow/overlays/test/common/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/airflow/overlays/test/postgresql/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/airflow/overlays/test/sync-users/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/argo-workflows/sp/overlays/prod/config/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/argo-workflows/sp/overlays/test/config/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/git-syncer/base/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/keycloak/overlays/prod/keycloak/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/keycloak/overlays/prod/postgresql/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/keycloak/overlays/test/keycloak/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/keycloak/overlays/test/postgresql/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/kube-version-sentinel/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/op-scim/scim/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/tf-data-providers/jpmorgan/cashactivity-rclone-gdrive/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/tf-data-providers/jpmorgan/cd-reports-rclone-gdrive/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/tf-data-providers/marex/rclone-gdrive/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/tf-sftp-atmoz/overlays/prod/kustomization.yaml <- secret.yaml
+would delete entry: 50_support/tf-sftp-atmoz/overlays/test/kustomization.yaml <- secret.yaml
+would delete entry: 60_networking/vpn/tailscale/overlays/cicd/kustomization.yaml <- secret.yaml
+would delete entry: 60_networking/vpn/tailscale/overlays/prod/kustomization.yaml <- secret.yaml
+would delete entry: 60_networking/vpn/tailscale/overlays/test/exporter/kustomization.yaml <- secret.yaml
+would delete entry: 60_networking/vpn/tailscale/overlays/test/kustomization.yaml <- secret.yaml
+would delete entry: 90_backup/support/overlays/cicd/github/kustomization.yaml <- secret.yaml
+== notes
+- 40_databases/postgresql/ast/overlays/prod/kustomization.yaml (affects postgresql): commonAnnotations version: 13.1 lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ast/overlays/prod/kustomization.yaml (affects postgresql): commonAnnotations exporter-version: v0.8.0 lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ast/overlays/prod/kustomization.yaml (affects postgresql): labels app: postgresql lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ast/overlays/prod/kustomization.yaml (affects postgresql): labels domain: ast lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ast/overlays/prod/kustomization.yaml (affects postgresql): labels group: databases lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ast/overlays/test/kustomization.yaml (affects postgresql): commonAnnotations version: 13.1 lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ast/overlays/test/kustomization.yaml (affects postgresql): commonAnnotations exporter-version: v0.8.0 lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ast/overlays/test/kustomization.yaml (affects postgresql): labels app: postgresql lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ast/overlays/test/kustomization.yaml (affects postgresql): labels domain: ast lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ast/overlays/test/kustomization.yaml (affects postgresql): labels group: databases lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/prod/kustomization.yaml (affects postgresql): commonAnnotations exporterVersion: v0.8.0 lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/prod/kustomization.yaml (affects postgresql): commonAnnotations version: 13.1 lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/prod/kustomization.yaml (affects postgresql): labels app: postgresql lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/prod/kustomization.yaml (affects postgresql): labels domain: ip lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/prod/kustomization.yaml (affects postgresql): labels group: databases lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/test/kustomization.yaml (affects postgresql): commonAnnotations exporterVersion: v0.8.0 lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/test/kustomization.yaml (affects postgresql): commonAnnotations version: 13.1 lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/test/kustomization.yaml (affects postgresql): labels app: postgresql lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/test/kustomization.yaml (affects postgresql): labels domain: ip lands on the ExternalSecret, not the Secret
+- 40_databases/postgresql/ip/overlays/test/kustomization.yaml (affects postgresql): labels group: databases lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/prod/kustomization.yaml (affects postgresql): commonAnnotations git-sync-version: v3.6.5 lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/prod/kustomization.yaml (affects postgresql): commonAnnotations postgresql-exporter-version: v0.8.0 lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/prod/kustomization.yaml (affects postgresql): commonAnnotations postgresql-version: 13.1 lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/prod/kustomization.yaml (affects postgresql): commonAnnotations version: slim-2.6.1-python3.10-extra lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/prod/kustomization.yaml (affects postgresql): labels app: airflow lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/prod/kustomization.yaml (affects postgresql): labels domain: ip lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/prod/kustomization.yaml (affects postgresql): labels group: support lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/prod/postgresql/kustomization.yaml (affects postgresql): labels component: postgresql lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/test/kustomization.yaml (affects postgresql): commonAnnotations git-sync-version: v3.6.5 lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/test/kustomization.yaml (affects postgresql): commonAnnotations postgresql-exporter-version: v0.8.0 lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/test/kustomization.yaml (affects postgresql): commonAnnotations postgresql-version: 13.1 lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/test/kustomization.yaml (affects postgresql): commonAnnotations version: slim-2.6.1-python3.10-extra lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/test/kustomization.yaml (affects postgresql): labels app: airflow lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/test/kustomization.yaml (affects postgresql): labels domain: ip lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/test/kustomization.yaml (affects postgresql): labels group: support lands on the ExternalSecret, not the Secret
+- 50_support/airflow/overlays/test/postgresql/kustomization.yaml (affects postgresql): labels component: postgresql lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/prod/kustomization.yaml (affects keycloak-postgresql): commonAnnotations version: 26.0.5 lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/prod/kustomization.yaml (affects keycloak-postgresql): commonAnnotations postgres-version: 16.3 lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/prod/kustomization.yaml (affects keycloak-postgresql): commonAnnotations postgres-exporter-version: v0.8.0 lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/prod/kustomization.yaml (affects keycloak-postgresql): labels app: keycloak lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/prod/kustomization.yaml (affects keycloak-postgresql): labels domain: support lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/test/kustomization.yaml (affects keycloak-postgresql): commonAnnotations version: 26.0.5 lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/test/kustomization.yaml (affects keycloak-postgresql): commonAnnotations postgres-version: 16.3 lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/test/kustomization.yaml (affects keycloak-postgresql): commonAnnotations postgres-exporter-version: v0.8.0 lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/test/kustomization.yaml (affects keycloak-postgresql): labels app: keycloak lands on the ExternalSecret, not the Secret
+- 50_support/keycloak/overlays/test/kustomization.yaml (affects keycloak-postgresql): labels domain: support lands on the ExternalSecret, not the Secret
+- 90_backup/support/overlays/cicd/github/kustomization.yaml (affects github-backup-token): labels app: github-repo-backup lands on the ExternalSecret, not the Secret
+- 90_backup/support/overlays/cicd/github/kustomization.yaml (affects github-backup-token): labels gcloud-version: 575.0.0 lands on the ExternalSecret, not the Secret
+- 90_backup/support/overlays/cicd/github/kustomization.yaml (affects github-backup-token): labels kubectl-version: v1.35.6 lands on the ExternalSecret, not the Secret
+- 90_backup/support/overlays/cicd/kustomization.yaml (affects github-backup-token): labels domain: support lands on the ExternalSecret, not the Secret
+- 90_backup/support/overlays/cicd/kustomization.yaml (affects github-backup-token): labels group: tools lands on the ExternalSecret, not the Secret
+- 90_backup/support/overlays/cicd/kustomization.yaml (affects github-backup-token): labels phase: backup lands on the ExternalSecret, not the Secret
+Results (dry run, nothing written)
+SECRET                                              SOURCE                                                                                    VAULT          ITEM                                                                                                                  CATEGORY        1PASSWORD        EXTERNALSECRET  DELETE   NOTE
+base/external-secrets-webhook                       11_security/external-secrets-operator/base/webhook/secret.yaml                            gke-noenv-plt  -                                                                                                                     -               EMPTY            -               -        no data | not stored in 1Password
+kubescape/cloud-secret                              11_security/kubescape/base/common/secret.yaml                                             gke-noenv-plt  kubescape_cloud-secret                                                                                                PASSWORD        PLANNED          PLANNED         PLANNED  11_security/kubescape/base/common/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+logging/read                                        20_logging/10_loki/overlays/prod/read/kustomization.yaml#read                             gke-prod-plt   logging_read                                                                                                          SECURE_NOTE     PLANNED          PLANNED         PLANNED  20_logging/10_loki/overlays/prod/read/read-externalsecret.yaml; generator commented out
+logging/write                                       20_logging/10_loki/overlays/prod/write/kustomization.yaml#write                           gke-prod-plt   logging_write                                                                                                         SECURE_NOTE     PLANNED          PLANNED         PLANNED  20_logging/10_loki/overlays/prod/write/write-externalsecret.yaml; generator commented out
+logging/read                                        20_logging/10_loki/overlays/test/read/kustomization.yaml#read                             gke-test-plt   logging_read                                                                                                          SECURE_NOTE     PLANNED          PLANNED         PLANNED  20_logging/10_loki/overlays/test/read/read-externalsecret.yaml; generator commented out
+logging/write                                       20_logging/10_loki/overlays/test/write/kustomization.yaml#write                           gke-test-plt   logging_write                                                                                                         SECURE_NOTE     PLANNED          PLANNED         PLANNED  20_logging/10_loki/overlays/test/write/write-externalsecret.yaml; generator commented out
+monitoring/botkube-communication                    21_monitoring/botkube/overlays/cicd/secret.yaml                                           gke-cicd-plt   monitoring_botkube-communication                                                                                      SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/botkube/overlays/cicd/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/botkube-communication                    21_monitoring/botkube/overlays/prod/secret.yaml                                           gke-prod-plt   monitoring_botkube-communication                                                                                      SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/botkube/overlays/prod/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/botkube-communication                    21_monitoring/botkube/overlays/test/secret.yaml                                           gke-test-plt   monitoring_botkube-communication                                                                                      SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/botkube/overlays/test/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/cloudsql-exporter                        21_monitoring/cloudsql-exporter/overlays/cicd/postgresql/secret.yaml                      gke-cicd-plt   monitoring_cloudsql-exporter                                                                                          SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/cloudsql-exporter/overlays/cicd/postgresql/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/cloudsql-exporter                        21_monitoring/cloudsql-exporter/overlays/prod/postgresql/secret.yaml                      gke-prod-plt   monitoring_postgresql-cloudsql-exporter                                                                               SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/cloudsql-exporter/overlays/prod/postgresql/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/cloudsql-exporter                        21_monitoring/cloudsql-exporter/overlays/prod/sql-server/secret.yaml                      gke-prod-plt   monitoring_sql-server-cloudsql-exporter                                                                               SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/cloudsql-exporter/overlays/prod/sql-server/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/cloudsql-exporter                        21_monitoring/cloudsql-exporter/overlays/test/postgresql/secret.yaml                      gke-test-plt   monitoring_cloudsql-exporter                                                                                          SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/cloudsql-exporter/overlays/test/postgresql/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/grafana-env-vars                         21_monitoring/grafana/overlays/cicd/env-vars.yaml                                         gke-cicd-plt   monitoring_grafana-env-vars                                                                                           API_CREDENTIAL  PLANNED          PLANNED         PLANNED  21_monitoring/grafana/overlays/cicd/env-vars-externalsecret.yaml; kustomization: ExternalSecret added to resources, file keeps its other documents
+monitoring/grafana-ini                              21_monitoring/grafana/overlays/cicd/kustomization.yaml#grafana-ini                        gke-cicd-plt   monitoring_grafana-ini                                                                                                SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/grafana/overlays/cicd/grafana-ini-externalsecret.yaml; generator commented out
+monitoring/grafana-postgresql                       21_monitoring/grafana/overlays/cicd/secret.yaml                                           gke-cicd-plt   monitoring_grafana-postgresql                                                                                         PASSWORD        PLANNED          PLANNED         PLANNED  21_monitoring/grafana/overlays/cicd/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/grafana-env-vars                         21_monitoring/grafana/overlays/prod/env-vars.yaml                                         gke-prod-plt   monitoring_grafana-env-vars                                                                                           API_CREDENTIAL  PLANNED          PLANNED         PLANNED  21_monitoring/grafana/overlays/prod/env-vars-externalsecret.yaml; kustomization: ExternalSecret added to resources, file keeps its other documents
+monitoring/grafana-ini                              21_monitoring/grafana/overlays/prod/kustomization.yaml#grafana-ini                        gke-prod-plt   monitoring_grafana-ini                                                                                                SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/grafana/overlays/prod/grafana-ini-externalsecret.yaml; generator commented out
+monitoring/grafana-postgresql                       21_monitoring/grafana/overlays/prod/secret.yaml                                           gke-prod-plt   monitoring_grafana-postgresql                                                                                         PASSWORD        PLANNED          PLANNED         PLANNED  21_monitoring/grafana/overlays/prod/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/grafana-env-vars                         21_monitoring/grafana/overlays/test/env-vars.yaml                                         gke-test-plt   monitoring_grafana-env-vars                                                                                           API_CREDENTIAL  PLANNED          PLANNED         PLANNED  21_monitoring/grafana/overlays/test/env-vars-externalsecret.yaml; kustomization: ExternalSecret added to resources, file keeps its other documents
+monitoring/grafana-ini                              21_monitoring/grafana/overlays/test/kustomization.yaml#grafana-ini                        gke-test-plt   monitoring_grafana-ini                                                                                                SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/grafana/overlays/test/grafana-ini-externalsecret.yaml; generator commented out
+monitoring/grafana-postgresql                       21_monitoring/grafana/overlays/test/secret.yaml                                           gke-test-plt   monitoring_grafana-postgresql                                                                                         PASSWORD        PLANNED          PLANNED         PLANNED  21_monitoring/grafana/overlays/test/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+monitoring/perses-metrics-usage                     21_monitoring/perses-metrics-usage/overlays/cicd/kustomization.yaml#perses-metrics-usage  gke-cicd-plt   monitoring_perses-metrics-usage                                                                                       SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/perses-metrics-usage/overlays/cicd/perses-metrics-usage-externalsecret.yaml; generator commented out
+monitoring/perses-metrics-usage                     21_monitoring/perses-metrics-usage/overlays/prod/kustomization.yaml#perses-metrics-usage  gke-prod-plt   monitoring_perses-metrics-usage                                                                                       SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/perses-metrics-usage/overlays/prod/perses-metrics-usage-externalsecret.yaml; generator commented out
+monitoring/prom-analytics-proxy                     21_monitoring/prom-analytics-proxy/overlays/cicd/kustomization.yaml#prom-analytics-proxy  gke-cicd-plt   monitoring_prom-analytics-proxy                                                                                       SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/prom-analytics-proxy/overlays/cicd/prom-analytics-proxy-externalsecret.yaml; generator commented out
+monitoring/prom-analytics-proxy                     21_monitoring/prom-analytics-proxy/overlays/prod/kustomization.yaml#prom-analytics-proxy  gke-prod-plt   monitoring_prom-analytics-proxy                                                                                       SECURE_NOTE     PLANNED          PLANNED         PLANNED  21_monitoring/prom-analytics-proxy/overlays/prod/prom-analytics-proxy-externalsecret.yaml; generator commented out
+broker/redpanda-console                             30_brokers/kafka/redpanda-console/secret.yaml                                             gke-noenv-plt  broker_redpanda-console                                                                                               API_CREDENTIAL  PLANNED          PLANNED         PLANNED  30_brokers/kafka/redpanda-console/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-admin-init-pw                 40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml                           gke-prod-plt   tf-exx_tf-exx-mongodb-admin-init-pw                                                                                   PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/prod/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-pfernandez-init-pw            40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml                           gke-prod-plt   tf-exx_tf-exx-mongodb-pfernandez-init-pw                                                                              PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/prod/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-vradu-init-pw                 40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml                           gke-prod-plt   tf-exx_tf-exx-mongodb-vradu-init-pw                                                                                   PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/prod/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-tf-exx-exec-svc-init-pw       40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml                           gke-prod-plt   tf-exx_tf-exx-mongodb-tf-exx-exec-svc-init-pw                                                                         PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/prod/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-tf-exx-data-svc-read-init-pw  40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml                           gke-prod-plt   tf-exx_tf-exx-mongodb-tf-exx-data-svc-read-init-pw                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/prod/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-metrics-init-pw               40_databases/mongodb-community/overlays/prod/tf-exx/secret.yaml                           gke-prod-plt   tf-exx_tf-exx-mongodb-metrics-init-pw                                                                                 LOGIN           PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/prod/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+qr/qr-mongodb-rbeeli-creds                          40_databases/mongodb-community/overlays/test/qr/secret.yaml                               gke-test-plt   qr_qr-mongodb-rbeeli-creds                                                                                            PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/qr/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+qr/qr-mongodb-mfoehr-creds                          40_databases/mongodb-community/overlays/test/qr/secret.yaml                               gke-test-plt   qr_qr-mongodb-mfoehr-creds                                                                                            PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/qr/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+qr/qr-mongodb-skorzen-creds                         40_databases/mongodb-community/overlays/test/qr/secret.yaml                               gke-test-plt   qr_qr-mongodb-skorzen-creds                                                                                           PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/qr/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+qr/qr-mongodb-dackerer-creds                        40_databases/mongodb-community/overlays/test/qr/secret.yaml                               gke-test-plt   qr_qr-mongodb-dackerer-creds                                                                                          PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/qr/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+qr/qr-mongodb-pduce-creds                           40_databases/mongodb-community/overlays/test/qr/secret.yaml                               gke-test-plt   qr_qr-mongodb-pduce-creds                                                                                             PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/qr/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+qr/qr-mongodb-quant-research-creds                  40_databases/mongodb-community/overlays/test/qr/secret.yaml                               gke-test-plt   qr_qr-mongodb-quant-research-creds                                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/qr/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+qr/qr-mongodb-metrics-creds                         40_databases/mongodb-community/overlays/test/qr/secret.yaml                               gke-test-plt   qr_qr-mongodb-metrics-creds                                                                                           LOGIN           PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/qr/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-admin-init-pw                 40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml                           gke-test-plt   tf-exx_tf-exx-mongodb-admin-init-pw                                                                                   PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-pfernandez-init-pw            40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml                           gke-test-plt   tf-exx_tf-exx-mongodb-pfernandez-init-pw                                                                              PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-vradu-init-pw                 40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml                           gke-test-plt   tf-exx_tf-exx-mongodb-vradu-init-pw                                                                                   PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-jrenard-init-pw               40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml                           gke-test-plt   tf-exx_tf-exx-mongodb-jrenard-init-pw                                                                                 PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-tf-exx-exec-svc-init-pw       40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml                           gke-test-plt   tf-exx_tf-exx-mongodb-tf-exx-exec-svc-init-pw                                                                         PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-tf-exx-data-svc-read-init-pw  40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml                           gke-test-plt   tf-exx_tf-exx-mongodb-tf-exx-data-svc-read-init-pw                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-exx/tf-exx-mongodb-metrics-init-pw               40_databases/mongodb-community/overlays/test/tf-exx/secret.yaml                           gke-test-plt   tf-exx_tf-exx-mongodb-metrics-init-pw                                                                                 LOGIN           PLANNED          PLANNED         PLANNED  40_databases/mongodb-community/overlays/test/tf-exx/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/mongodb-metrics                                  40_databases/mongodb/ip/base/secret.yaml                                                  gke-noenv-plt  ip_mongodb-metrics                                                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb/ip/base/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+mst/mongodb-metrics                                 40_databases/mongodb/mst/base/secret.yaml                                                 gke-noenv-plt  mst_mongodb-metrics                                                                                                   PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb/mst/base/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+sig-prod/mongodb                                    40_databases/mongodb/sp/base/secret.yaml                                                  gke-noenv-plt  sig-prod_mongodb                                                                                                      PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb/sp/base/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tee/mongodb                                         40_databases/mongodb/tee/base/secret.yaml                                                 gke-noenv-plt  tee_mongodb                                                                                                           PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb/tee/base/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+trade-sched/mongodb                                 40_databases/mongodb/ts/base/secret.yaml                                                  gke-noenv-plt  trade-sched_mongodb                                                                                                   PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/mongodb/ts/base/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ast/postgresql                                      40_databases/postgresql/ast/overlays/prod/secret.yaml                                     gke-prod-plt   ast_postgresql                                                                                                        PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/postgresql/ast/overlays/prod/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ast/postgresql                                      40_databases/postgresql/ast/overlays/test/secret.yaml                                     gke-test-plt   ast_postgresql                                                                                                        PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/postgresql/ast/overlays/test/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/postgresql                                       40_databases/postgresql/ip/overlays/prod/secret.yaml                                      gke-prod-plt   ip_ip-postgresql                                                                                                      PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/postgresql/ip/overlays/prod/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/postgresql                                       40_databases/postgresql/ip/overlays/test/secret.yaml                                      gke-test-plt   ip_ip-postgresql                                                                                                      PASSWORD        PLANNED          PLANNED         PLANNED  40_databases/postgresql/ip/overlays/test/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+base/db-migrations                                  50_support/airflow/base/db-migrations/secret.yaml                                         gke-noenv-plt  base_db-migrations                                                                                                    SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/airflow/base/db-migrations/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/webserver-config                                 50_support/airflow/base/webserver/secret.yaml                                             gke-noenv-plt  ip_webserver-config                                                                                                   SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/airflow/base/webserver/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/config                                           50_support/airflow/overlays/prod/common/secret.yaml                                       gke-prod-plt   ip_config                                                                                                             PASSWORD        PLANNED          PLANNED         PLANNED  50_support/airflow/overlays/prod/common/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/git-sync-config                                  50_support/airflow/overlays/prod/common/secret.yaml                                       gke-prod-plt   ip_git-sync-config                                                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  50_support/airflow/overlays/prod/common/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/postgresql                                       50_support/airflow/overlays/prod/postgresql/secret.yaml                                   gke-prod-plt   ip_ip-airflow-postgresql                                                                                              PASSWORD        PLANNED          PLANNED         PLANNED  50_support/airflow/overlays/prod/postgresql/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/sync-users                                       50_support/airflow/overlays/prod/sync-users/secret.yaml                                   gke-prod-plt   ip_sync-users                                                                                                         SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/airflow/overlays/prod/sync-users/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/config                                           50_support/airflow/overlays/test/common/secret.yaml                                       gke-test-plt   ip_config                                                                                                             PASSWORD        PLANNED          PLANNED         PLANNED  50_support/airflow/overlays/test/common/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/git-sync-config                                  50_support/airflow/overlays/test/common/secret.yaml                                       gke-test-plt   ip_git-sync-config                                                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  50_support/airflow/overlays/test/common/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/postgresql                                       50_support/airflow/overlays/test/postgresql/secret.yaml                                   gke-test-plt   ip_ip-airflow-postgresql                                                                                              PASSWORD        PLANNED          PLANNED         PLANNED  50_support/airflow/overlays/test/postgresql/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+ip/sync-users                                       50_support/airflow/overlays/test/sync-users/secret.yaml                                   gke-test-plt   ip_sync-users                                                                                                         SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/airflow/overlays/test/sync-users/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+sp-workflows/argo-workflows-cloudsql-creds          50_support/argo-workflows/sp/overlays/prod/config/secret.yaml                             gke-prod-plt   sp-workflows_argo-workflows-cloudsql-creds                                                                            LOGIN           PLANNED          PLANNED         PLANNED  50_support/argo-workflows/sp/overlays/prod/config/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+sp-workflows/argo-workflows-sso                     50_support/argo-workflows/sp/overlays/prod/config/secret.yaml                             gke-prod-plt   sp-workflows_argo-workflows-sso                                                                                       PASSWORD        PLANNED          PLANNED         PLANNED  50_support/argo-workflows/sp/overlays/prod/config/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+sp-workflows/dex                                    50_support/argo-workflows/sp/overlays/prod/dex/kustomization.yaml#dex                     gke-prod-plt   sp-workflows_dex                                                                                                      SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/argo-workflows/sp/overlays/prod/dex/dex-externalsecret.yaml; generator commented out
+sp-workflows/argo-workflows-cloudsql-creds          50_support/argo-workflows/sp/overlays/test/config/secret.yaml                             gke-test-plt   sp-workflows_argo-workflows-cloudsql-creds                                                                            LOGIN           PLANNED          PLANNED         PLANNED  50_support/argo-workflows/sp/overlays/test/config/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+sp-workflows/argo-workflows-sso                     50_support/argo-workflows/sp/overlays/test/config/secret.yaml                             gke-test-plt   sp-workflows_argo-workflows-sso                                                                                       PASSWORD        PLANNED          PLANNED         PLANNED  50_support/argo-workflows/sp/overlays/test/config/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+sp-workflows/dex                                    50_support/argo-workflows/sp/overlays/test/dex/kustomization.yaml#dex                     gke-test-plt   sp-workflows_dex                                                                                                      SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/argo-workflows/sp/overlays/test/dex/dex-externalsecret.yaml; generator commented out
+ip/git-syncer                                       50_support/git-syncer/base/secret.yaml                                                    gke-noenv-plt  ip_git-syncer                                                                                                         PASSWORD        PLANNED          PLANNED         PLANNED  50_support/git-syncer/base/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+git-syncer                                          50_support/git-syncer/overlays/prod/patch-secret.yaml                                     -              -                                                                                                                     -               PATCH            -               -        listed as a patch by 50_support/git-syncer/overlays/prod/kustomization.yaml, not a full Secret | not stored in 1Password
+git-syncer                                          50_support/git-syncer/overlays/test/patch-secret.yaml                                     -              -                                                                                                                     -               PATCH            -               -        listed as a patch by 50_support/git-syncer/overlays/test/kustomization.yaml, not a full Secret | not stored in 1Password
+support/keycloak-selfsigned-tls-cert                50_support/keycloak/overlays/prod/keycloak/secret.yaml                                    gke-prod-plt   support_keycloak-selfsigned-tls-cert                                                                                  DOCUMENT        PLANNED          PLANNED         PLANNED  50_support/keycloak/overlays/prod/keycloak/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/keycloak-db-secret                          50_support/keycloak/overlays/prod/keycloak/secret.yaml                                    gke-prod-plt   support_keycloak-db-secret                                                                                            LOGIN           PLANNED          PLANNED         PLANNED  50_support/keycloak/overlays/prod/keycloak/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/keycloak-postgresql                         50_support/keycloak/overlays/prod/postgresql/secret.yaml                                  gke-prod-plt   support_keycloak-postgresql                                                                                           PASSWORD        PLANNED          PLANNED         PLANNED  50_support/keycloak/overlays/prod/postgresql/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/keycloak-selfsigned-tls-cert                50_support/keycloak/overlays/test/keycloak/secret.yaml                                    gke-test-plt   support_keycloak-selfsigned-tls-cert                                                                                  DOCUMENT        PLANNED          PLANNED         PLANNED  50_support/keycloak/overlays/test/keycloak/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/keycloak-db-secret                          50_support/keycloak/overlays/test/keycloak/secret.yaml                                    gke-test-plt   support_keycloak-db-secret                                                                                            LOGIN           PLANNED          PLANNED         PLANNED  50_support/keycloak/overlays/test/keycloak/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/keycloak-postgresql                         50_support/keycloak/overlays/test/postgresql/secret.yaml                                  gke-test-plt   support_keycloak-postgresql                                                                                           PASSWORD        PLANNED          PLANNED         PLANNED  50_support/keycloak/overlays/test/postgresql/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/kube-version-sentinel                       50_support/kube-version-sentinel/secret.yaml                                              gke-noenv-plt  support_kube-version-sentinel                                                                                         API_CREDENTIAL  PLANNED          PLANNED         PLANNED  50_support/kube-version-sentinel/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/scimsession                                 50_support/op-scim/scim/secret.yaml                                                       gke-noenv-plt  support_scimsession                                                                                                   SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/op-scim/scim/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/workspace-credentials                       50_support/op-scim/scim/secret.yaml                                                       gke-noenv-plt  support_workspace-credentials                                                                                         SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/op-scim/scim/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/workspace-settings                          50_support/op-scim/scim/secret.yaml                                                       gke-noenv-plt  support_workspace-settings                                                                                            SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/op-scim/scim/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/op-scim-bearer-token                        50_support/op-scim/scim/secret.yaml                                                       gke-noenv-plt  support_op-scim-bearer-token                                                                                          API_CREDENTIAL  PLANNED          PLANNED         PLANNED  50_support/op-scim/scim/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-sftp/sftp-rsa-key                                50_support/tf-data-providers/bloomberg/kustomization.yaml#sftp-rsa-key                    gke-noenv-plt  tf-sftp_tf-bb-sftp-rsa-key                                                                                            SSH_KEY         IMPORT_MANUALLY  -               -        tf-sftp_tf-bb-sftp-rsa-key: op CLI cannot import SSH keys: use the desktop app, or --import-ssh-key | not stored in 1Password
+tf-sftp/sftp-rsa-key                                50_support/tf-data-providers/interactive-brokers/kustomization.yaml#sftp-rsa-key          gke-noenv-plt  tf-sftp_tf-ib-sftp-rsa-key                                                                                            SSH_KEY         IMPORT_MANUALLY  -               -        tf-sftp_tf-ib-sftp-rsa-key: op CLI cannot import SSH keys: use the desktop app, or --import-ssh-key | not stored in 1Password
+tf-sftp/sftp-gpg-key                                50_support/tf-data-providers/interactive-brokers/kustomization.yaml#sftp-gpg-key          gke-noenv-plt  tf-sftp_tf-ib-sftp-gpg-key                                                                                            DOCUMENT        PLANNED          PLANNED         PLANNED  50_support/tf-data-providers/interactive-brokers/sftp-gpg-key-externalsecret.yaml; generator commented out
+tf-sftp/rclone-gdrive                               50_support/tf-data-providers/jpmorgan/cashactivity-rclone-gdrive/secret.yaml              gke-noenv-plt  tf-sftp_tf-jpm-cashactivity-sgm-rclone-gdrive-rclone.conf,tf-sftp_tf-jpm-cashactivity-sgm-rclone-gdrive-gsa-key.json  SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/tf-data-providers/jpmorgan/cashactivity-rclone-gdrive/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-sftp/rclone-gdrive                               50_support/tf-data-providers/jpmorgan/cd-reports-rclone-gdrive/secret.yaml                gke-noenv-plt  tf-sftp_tf-jpm-cd-reports-rclone-gdrive-rclone.conf,tf-sftp_tf-jpm-cd-reports-rclone-gdrive-gsa-key.json              SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/tf-data-providers/jpmorgan/cd-reports-rclone-gdrive/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-sftp/sftp-rsa-key                                50_support/tf-data-providers/jpmorgan/kustomization.yaml#sftp-rsa-key                     gke-noenv-plt  tf-sftp_tf-jpm-sftp-rsa-key                                                                                           SSH_KEY         IMPORT_MANUALLY  -               -        tf-sftp_tf-jpm-sftp-rsa-key: op CLI cannot import SSH keys: use the desktop app, or --import-ssh-key | not stored in 1Password
+tf-sftp/sftp-gpg-key                                50_support/tf-data-providers/jpmorgan/kustomization.yaml#sftp-gpg-key                     gke-noenv-plt  tf-sftp_tf-jpm-sftp-gpg-key                                                                                           DOCUMENT        PLANNED          PLANNED         PLANNED  50_support/tf-data-providers/jpmorgan/sftp-gpg-key-externalsecret.yaml; generator commented out
+tf-sftp/sftp-rsa-key                                50_support/tf-data-providers/marex/kustomization.yaml#sftp-rsa-key                        gke-noenv-plt  tf-sftp_tf-mrx-sftp-rsa-key                                                                                           SSH_KEY         IMPORT_MANUALLY  -               -        tf-sftp_tf-mrx-sftp-rsa-key: op CLI cannot import SSH keys: use the desktop app, or --import-ssh-key | not stored in 1Password
+tf-sftp/rclone-gdrive                               50_support/tf-data-providers/marex/rclone-gdrive/secret.yaml                              gke-noenv-plt  tf-sftp_tf-mrx-rclone-gdrive-rclone.conf,tf-sftp_tf-mrx-rclone-gdrive-gsa-key.json                                    SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/tf-data-providers/marex/rclone-gdrive/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-sftp/sftp-atmoz-config                           50_support/tf-sftp-atmoz/overlays/prod/secret.yaml                                        gke-prod-plt   tf-sftp_sftp-atmoz-config                                                                                             PASSWORD        PLANNED          PLANNED         PLANNED  50_support/tf-sftp-atmoz/overlays/prod/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-sftp/sftp-atmoz-config                           50_support/tf-sftp-atmoz/overlays/test/secret.yaml                                        gke-test-plt   tf-sftp_sftp-atmoz-config                                                                                             PASSWORD        PLANNED          PLANNED         PLANNED  50_support/tf-sftp-atmoz/overlays/test/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tf-sftp/sftpgo-config                               50_support/tf-sftpgo/overlays/prod/kustomization.yaml#sftpgo-config                       gke-prod-plt   tf-sftp_sftpgo-config                                                                                                 SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/tf-sftpgo/overlays/prod/sftpgo-config-externalsecret.yaml; generator commented out
+tf-sftp/sftpgo-load-data                            50_support/tf-sftpgo/overlays/prod/kustomization.yaml#sftpgo-load-data                    gke-prod-plt   tf-sftp_sftpgo-load-data                                                                                              SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/tf-sftpgo/overlays/prod/sftpgo-load-data-externalsecret.yaml; generator commented out
+tf-sftp/sftpgo-config                               50_support/tf-sftpgo/overlays/test/kustomization.yaml#sftpgo-config                       gke-test-plt   tf-sftp_sftpgo-config                                                                                                 SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/tf-sftpgo/overlays/test/sftpgo-config-externalsecret.yaml; generator commented out
+tf-sftp/sftpgo-load-data                            50_support/tf-sftpgo/overlays/test/kustomization.yaml#sftpgo-load-data                    gke-test-plt   tf-sftp_sftpgo-load-data                                                                                              SECURE_NOTE     PLANNED          PLANNED         PLANNED  50_support/tf-sftpgo/overlays/test/sftpgo-load-data-externalsecret.yaml; generator commented out
+ingress/ip-data-api-digest-auth-users               60_networking/traefik/overlays/prod/middlewares/ip-data-api.yaml                          gke-prod-plt   ingress_ip-data-api-digest-auth-users                                                                                 SECURE_NOTE     PLANNED          PLANNED         PLANNED  60_networking/traefik/overlays/prod/middlewares/ip-data-api-externalsecret.yaml; kustomization: ExternalSecret added to resources, file keeps its other documents
+ingress/ip-subscripted-basic-auth-users             60_networking/traefik/overlays/prod/middlewares/ip-subscripted.yaml                       gke-prod-plt   ingress_ip-subscripted-basic-auth-users                                                                               SECURE_NOTE     PLANNED          PLANNED         PLANNED  60_networking/traefik/overlays/prod/middlewares/ip-subscripted-externalsecret.yaml; kustomization: ExternalSecret added to resources, file keeps its other documents
+ingress/ip-subscripted-basic-auth-users             60_networking/traefik/overlays/test/middlewares/ip-subscripted.yaml                       gke-test-plt   ingress_ip-subscripted-basic-auth-users                                                                               SECURE_NOTE     PLANNED          PLANNED         PLANNED  60_networking/traefik/overlays/test/middlewares/ip-subscripted-externalsecret.yaml; kustomization: ExternalSecret added to resources, file keeps its other documents
+tailscale/tailscale-operator-oauth                  60_networking/vpn/tailscale/overlays/cicd/secret.yaml                                     gke-cicd-plt   tailscale_tailscale-operator-oauth                                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  60_networking/vpn/tailscale/overlays/cicd/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tailscale/tailscale-operator-oauth                  60_networking/vpn/tailscale/overlays/prod/secret.yaml                                     gke-prod-plt   tailscale_tailscale-operator-oauth                                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  60_networking/vpn/tailscale/overlays/prod/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tailscale/tailscale-exporter                        60_networking/vpn/tailscale/overlays/test/exporter/secret.yaml                            gke-test-plt   tailscale_tailscale-exporter                                                                                          PASSWORD        PLANNED          PLANNED         PLANNED  60_networking/vpn/tailscale/overlays/test/exporter/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+tailscale/tailscale-operator-oauth                  60_networking/vpn/tailscale/overlays/test/secret.yaml                                     gke-test-plt   tailscale_tailscale-operator-oauth                                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  60_networking/vpn/tailscale/overlays/test/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/backup                                      90_backup/databases/overlays/prod/postgresql/keycloak/kustomization.yaml#backup           gke-prod-plt   support_postgresql-keycloak-backup                                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  90_backup/databases/overlays/prod/postgresql/keycloak/backup-externalsecret.yaml; generator commented out
+support/backup-pg-creds                             90_backup/databases/overlays/prod/postgresql/keycloak/secret.yaml                         gke-prod-plt   -                                                                                                                     -               EMPTY            -               -        no data | not stored in 1Password
+support/backup                                      90_backup/databases/overlays/test/postgresql/keycloak/kustomization.yaml#backup           gke-test-plt   support_postgresql-keycloak-backup                                                                                    PASSWORD        PLANNED          PLANNED         PLANNED  90_backup/databases/overlays/test/postgresql/keycloak/backup-externalsecret.yaml; generator commented out
+support/backup-pg-creds                             90_backup/databases/overlays/test/postgresql/keycloak/secret.yaml                         gke-test-plt   -                                                                                                                     -               EMPTY            -               -        no data | not stored in 1Password
+monitoring/backup                                   90_backup/monitoring/overlays/cicd/grafana/kustomization.yaml#backup                      gke-cicd-plt   monitoring_backup                                                                                                     PASSWORD        PLANNED          PLANNED         PLANNED  90_backup/monitoring/overlays/cicd/grafana/backup-externalsecret.yaml; generator commented out
+monitoring/backup                                   90_backup/monitoring/overlays/prod/grafana/kustomization.yaml#backup                      gke-prod-plt   monitoring_backup                                                                                                     PASSWORD        PLANNED          PLANNED         PLANNED  90_backup/monitoring/overlays/prod/grafana/backup-externalsecret.yaml; generator commented out
+monitoring/backup                                   90_backup/monitoring/overlays/test/grafana/kustomization.yaml#backup                      gke-test-plt   monitoring_backup                                                                                                     PASSWORD        PLANNED          PLANNED         PLANNED  90_backup/monitoring/overlays/test/grafana/backup-externalsecret.yaml; generator commented out
+support/github-backup-token                         90_backup/support/overlays/cicd/github/secret.yaml                                        gke-cicd-plt   support_github-backup-token                                                                                           LOGIN           PLANNED          PLANNED         PLANNED  90_backup/support/overlays/cicd/github/externalsecret.yaml; kustomization: entry replaced, Secret entry commented out
+support/backup                                      90_backup/support/overlays/prod/consul/kustomization.yaml#backup                          gke-prod-plt   support_consul-support-backup                                                                                         PASSWORD        PLANNED          PLANNED         PLANNED  90_backup/support/overlays/prod/consul/backup-externalsecret.yaml; generator commented out
+support/backup                                      90_backup/support/overlays/test/consul/kustomization.yaml#backup                          gke-test-plt   support_consul-support-backup                                                                                         PASSWORD        PLANNED          PLANNED         PLANNED  90_backup/support/overlays/test/consul/backup-externalsecret.yaml; generator commented out
+
+Totals: secrets=118
+  1Password:      EMPTY=3, IMPORT_MANUALLY=4, PATCH=2, PLANNED=109
+  ExternalSecret: PLANNED=109
+  Delete:         PLANNED=109
+Reconciliation: secrets=118 stored=109 (items=112) externalsecrets=109 deleted=109 not-stored=9
