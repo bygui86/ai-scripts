@@ -13,8 +13,8 @@ Script to search all K8s Secrets (kind: Secret) in the given directory and migra
 ./k8s-sec-to-1pass-it.sh -h
 ./k8s-sec-to-1pass-it.sh --help
 
-export OP_ACCOUNT=5OUOHUGVGFAG5OJ55TZCKLTQ2M
-export OP_VAULT=gke-cicd-plt
+export OP_ACCOUNT=xxx
+export OP_VAULT=my-vault
 
 # dry run
 ./k8s-sec-to-1pass-it.sh --dry-run DIR
@@ -47,30 +47,30 @@ export OP_VAULT=gke-cicd-plt
 
 ```shell
 # helper
-./k8s-sec-to-1pass-it_plt-gitops.sh -h
-./k8s-sec-to-1pass-it_plt-gitops.sh --help
+./k8s-sec-to-1pass-it_multi-env.sh -h
+./k8s-sec-to-1pass-it_multi-env.sh --help
 
-export OP_ACCOUNT=5OUOHUGVGFAG5OJ55TZCKLTQ2M
-export OP_VAULT_DEFAULT=gke-noenv-plt
-export OP_VAULT_CICD=gke-cicd-plt
-export OP_VAULT_PROD=gke-prod-plt
-export OP_VAULT_TEST=gke-test-plt
+export OP_ACCOUNT=xxx
+export OP_VAULT_DEFAULT=my-default-vault
+export OP_VAULT_CICD=my-cicd-vault
+export OP_VAULT_TEST=my-test-vault
+export OP_VAULT_PROD=my-prod-vault
 
 # dry run
-./k8s-sec-to-1pass-it_plt-gitops.sh --dry-run DIR
+./k8s-sec-to-1pass-it_multi-env.sh --dry-run DIR
 
 # run
-./k8s-sec-to-1pass-it_plt-gitops.sh DIR
+./k8s-sec-to-1pass-it_multi-env.sh DIR
 
 # run importing ssh keys
-./k8s-sec-to-1pass-it_plt-gitops.sh --import-ssh-key DIR
+./k8s-sec-to-1pass-it_multi-env.sh --import-ssh-key DIR
 
 # debug
-./k8s-sec-to-1pass-it_plt-gitops.sh --debug DIR
+./k8s-sec-to-1pass-it_multi-env.sh --debug DIR
 
 # store output
 ## results only
-./k8s-sec-to-1pass-it_plt-gitops.sh --debug DIR > k8s-sec-to-1pass-it_plt-gitops_results.log
+./k8s-sec-to-1pass-it_multi-env.sh --debug DIR > k8s-sec-to-1pass-it_multi-env_results.log
 ## complete
-./k8s-sec-to-1pass-it_plt-gitops.sh --debug DIR > k8s-sec-to-1pass-it_plt-gitops_complete.log 2>&1
+./k8s-sec-to-1pass-it_multi-env.sh --debug DIR > k8s-sec-to-1pass-it_multi-env_complete.log 2>&1
 ```
