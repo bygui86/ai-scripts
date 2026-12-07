@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: app-a
+resources:
+- deployment.yaml
+- secret.yaml # custom
+# - old-secret.yaml
+secretGenerator:
+- name: app-a-gen
+  literals:
+  # db user
+  - USER=admin # inline
+  - PASS=x
+  files:
+  - tls.crt=certs/tls.crt
+  - certs/ca.crt
+  envs:
+  - app.env
+  options:
+    labels:
+      team: a
+generatorOptions:
+  annotations:
+    note: generated
